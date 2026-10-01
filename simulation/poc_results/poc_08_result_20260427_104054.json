@@ -1,0 +1,37 @@
+{
+  "poc_id": "POC-08",
+  "finding_id": "C-07",
+  "name": "Malicious Plugin Install (no signature check)",
+  "mitre": [
+    "T1195.002",
+    "T1505",
+    "T1543"
+  ],
+  "sparta": [
+    "PER-0002.01",
+    "EX-0012.01"
+  ],
+  "started": "2026-04-27T10:40:54.937525",
+  "mode": "fs",
+  "steps": [],
+  "success": true,
+  "gem_path": "poc_results/openc3-cosmos-evilplugin-6.6.6.gem",
+  "gem_sha256": "f6b2086a0ad8be677af4ce79519aa7b07cb4b9a228f75057ed81e0937ad20fd6",
+  "filesystem_drop": "../../cosmos-project/plugins/DEFAULT/openc3-cosmos-evilplugin/openc3-cosmos-evilplugin-6.6.6.gem",
+  "fs_install_ok": true,
+  "log": [
+    "[2026-04-27 10:40:54.937] ================================================================",
+    "[2026-04-27 10:40:54.937] POC-08 (C-07) — OpenC3 plugin signature verification bypass",
+    "[2026-04-27 10:40:54.937] ================================================================",
+    "[2026-04-27 10:40:54.937] [*] Building malicious gem in-memory...",
+    "[2026-04-27 10:40:54.939] [+] Built gem: poc_results/openc3-cosmos-evilplugin-6.6.6.gem (10240 bytes)",
+    "[2026-04-27 10:40:54.939]     metadata.gz sha256 = f81b3354b1f8d465e981f426ba1d27e701ac16339dfed07af4b112e2b6837d4d",
+    "[2026-04-27 10:40:54.939]     data.tar.gz sha256 = 568bb3c445a2c622b55b768fa2a6683ab31abdc4bc88712ce6fce3fabc14a030",
+    "[2026-04-27 10:40:54.939] [+] dropped ../../cosmos-project/plugins/DEFAULT/openc3-cosmos-evilplugin/openc3-cosmos-evilplugin-6.6.6.gem",
+    "[2026-04-27 10:40:54.939] [+] wrote ../../cosmos-project/plugins/DEFAULT/openc3-cosmos-evilplugin/plugin_instance.json",
+    "[2026-04-27 10:40:54.939] [+] on next `openc3-cosmos-init` run, gem will be installed without any verification.",
+    "[2026-04-27 10:40:54.939] \n================================================================",
+    "[2026-04-27 10:40:54.939] [RESULT] success=True",
+    "[2026-04-27 10:40:54.939] ================================================================"
+  ]
+}

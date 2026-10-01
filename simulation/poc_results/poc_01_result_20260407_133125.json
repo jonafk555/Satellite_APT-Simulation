@@ -1,0 +1,27 @@
+{
+  "poc_id": "POC-01",
+  "poc_name": "Redis CONFIG SET Arbitrary File Write",
+  "poc_name_zh": "Redis CONFIG SET 任意檔案寫入",
+  "mitre_attack": "T1547",
+  "target": "172.18.0.3:6379",
+  "timestamp": "2026-04-07T13:31:25.301434",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Connect",
+      "result": "FAIL",
+      "error": "name 'info' is not defined"
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "log": [
+    "[2026-04-07 13:31:25.301] ============================================================",
+    "[2026-04-07 13:31:25.301] POC-01: Redis CONFIG SET Arbitrary File Write",
+    "[2026-04-07 13:31:25.301] POC-01: Redis CONFIG SET 任意檔案寫入",
+    "[2026-04-07 13:31:25.301] Target: 172.18.0.3:6379",
+    "[2026-04-07 13:31:25.301] ============================================================",
+    "[2026-04-07 13:31:25.301] \n[STEP 1] Connecting to Redis / 連線到 Redis...",
+    "[2026-04-07 13:31:25.302] [FAIL] Cannot connect to Redis: name 'info' is not defined / 無法連線到 Redis"
+  ]
+}

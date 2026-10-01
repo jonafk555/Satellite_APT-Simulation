@@ -1,0 +1,23 @@
+{
+  "poc_id": "POC-16",
+  "finding_id": "C-14",
+  "name": "scriptrunner ACL over-privilege",
+  "mitre": [
+    "T1078.003",
+    "T1548",
+    "T1552.001"
+  ],
+  "sparta": [
+    "IA-0007.02",
+    "EX-0005"
+  ],
+  "started": "2026-04-23T10:23:32.996797",
+  "success": false,
+  "log": [
+    "[2026-04-23 10:23:32.996] POC-16 (C-14) — scriptrunner Redis ACL over-privilege",
+    "[2026-04-23 10:23:32.998] ============================================================",
+    "[2026-04-23 10:23:32.998] PHASE A — scriptrunner ACL verification",
+    "[2026-04-23 10:23:32.998] ============================================================",
+    "[2026-04-23 10:23:32.998] [!] cannot connect as scriptrunner: NOPERM: User scriptrunner has no permissions to run the 'acl|whoami' command"
+  ]
+}

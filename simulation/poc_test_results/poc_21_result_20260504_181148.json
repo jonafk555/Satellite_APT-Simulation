@@ -1,0 +1,30 @@
+{
+  "poc_id": "POC-21",
+  "finding_id": "CS-04",
+  "name": "SCH_LAB Unsigned Table Replacement",
+  "mitre": [
+    "T1565.001",
+    "T1485",
+    "T1053.005"
+  ],
+  "sparta": [
+    "IMP-0002",
+    "IMP-0003",
+    "PER-0001"
+  ],
+  "started": "2026-05-04T18:11:48.986211",
+  "original_table": null,
+  "success": true,
+  "log": [
+    "[2026-05-04 18:11:48.986] POC-21 (CS-04) — SCH_LAB Unsigned Table Replacement",
+    "[2026-05-04 18:11:48.986] Container: f26f014fb65b  Table: /cf/sch_lab_table.tbl  Mode: audit",
+    "[2026-05-04 18:11:48.986] ============================================================",
+    "[2026-05-04 18:11:48.986] PHASE A — Extract + parse existing SCH_LAB table",
+    "[2026-05-04 18:11:48.986] ============================================================",
+    "[2026-05-04 18:11:48.986] [*] docker cp f26f014fb65b:/cf/sch_lab_table.tbl → /tmp/tmp9ppplrhn/original_sch_lab_table.tbl",
+    "[2026-05-04 18:11:48.997] [!] docker cp failed: Error response from daemon: Could not find the file /cf/sch_lab_table.tbl in container f26f014fb65b\n",
+    "[2026-05-04 18:11:48.997] [!] Could not extract table — container may not be running",
+    "[2026-05-04 18:11:48.997] \n[*] Audit-only mode — table not replaced",
+    "[2026-05-04 18:11:48.997] [*] Run with --mode attack to replace the table"
+  ]
+}

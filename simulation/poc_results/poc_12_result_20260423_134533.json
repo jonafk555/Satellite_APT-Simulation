@@ -1,0 +1,27 @@
+{
+  "poc_id": "POC-12",
+  "finding_id": "C-16",
+  "name": "TLS-off plaintext capture",
+  "mitre": [
+    "T1040",
+    "T1557",
+    "T1550.001",
+    "T1005"
+  ],
+  "sparta": [
+    "REC-0001",
+    "REC-0005.03",
+    "IA-0008"
+  ],
+  "started": "2026-04-23T13:45:33.760709",
+  "mode": "proxy",
+  "out_dir": "poc_results/poc12_captures",
+  "log": [
+    "[2026-04-23 13:43:45.309] POC-12 (C-16) — TLS-off plaintext capture",
+    "[2026-04-23 13:43:45.309] mode=proxy  artefacts=poc_results/poc12_captures",
+    "[2026-04-23 13:43:45.310] [+] proxy listening on 127.0.0.1:2950 -> 127.0.0.1:2900",
+    "[2026-04-23 13:43:45.310]     point your browser / scripts at http://127.0.0.1:2950/",
+    "[2026-04-23 13:43:45.310] [+] artefacts -> poc_results/poc12_captures",
+    "[2026-04-23 13:45:33.760] \n[+] proxy stopped by user"
+  ]
+}

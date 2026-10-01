@@ -1,0 +1,52 @@
+{
+  "poc_id": "POC-05",
+  "poc_name": "Credential Harvesting",
+  "mitre_attack": "T1552.001",
+  "timestamp": "2026-04-07T15:07:50.529998",
+  "steps": [
+    {
+      "step": "2c",
+      "action": "CLIENT LIST",
+      "result": "SUCCESS",
+      "clients": 44
+    },
+    {
+      "step": "2d",
+      "action": "Key search",
+      "result": "SUCCESS",
+      "credential_keys_found": 0
+    }
+  ],
+  "credentials_found": [],
+  "success": false,
+  "log": [
+    "[2026-04-07 15:07:50.530] ============================================================",
+    "[2026-04-07 15:07:50.530] POC-05: 憑證收集 / Credential Harvesting",
+    "[2026-04-07 15:07:50.530] ============================================================",
+    "[2026-04-07 15:07:50.530] \n[STEP 1] 搜尋 .env 檔案 / Searching for .env files...",
+    "[2026-04-07 15:07:50.530] [INFO] No .env credentials found via file paths",
+    "[2026-04-07 15:07:50.530] \n[STEP 2] 從 Redis 收集憑證 / Harvesting from Redis...",
+    "[2026-04-07 15:07:50.532] [SUCCESS] Connected to Redis as 'openc3'",
+    "[2026-04-07 15:07:50.532] \n[STEP 2a] ACL 資訊 / ACL info...",
+    "[2026-04-07 15:07:50.532] [INFO] ACL LIST: User openc3 has no permissions to run the 'acl|list' command",
+    "[2026-04-07 15:07:50.532] \n[STEP 2b] Redis CONFIG 敏感設定 / Sensitive config...",
+    "[2026-04-07 15:07:50.533] [INFO] CONFIG dump: User openc3 has no permissions to run the 'config|get' command",
+    "[2026-04-07 15:07:50.533] \n[STEP 2c] Redis 連線清單 / Client list...",
+    "[2026-04-07 15:07:50.533] [SUCCESS] 44 connected clients:",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.6:50452 name= user=openc3 cmd=hset",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.8:35036 name= user=openc3 cmd=hgetall",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.8:35048 name= user=openc3 cmd=hgetall",
+    "[2026-04-07 15:07:50.533]   addr=127.0.0.1:34910 name= user=openc3 cmd=dump",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.8:35050 name= user=openc3 cmd=hgetall",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.8:35066 name= user=openc3 cmd=hgetall",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.6:48044 name= user=openc3 cmd=hset",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.6:50448 name= user=openc3 cmd=hset",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.6:50466 name= user=openc3 cmd=hset",
+    "[2026-04-07 15:07:50.533]   addr=172.18.0.6:50554 name= user=openc3 cmd=hset",
+    "[2026-04-07 15:07:50.533] \n[STEP 2d] 搜尋 Redis keys 中的憑證 / Searching keys...",
+    "[2026-04-07 15:07:50.533] \n============================================================",
+    "[2026-04-07 15:07:50.533] [RESULT] 共發現 0 個憑證",
+    "[2026-04-07 15:07:50.533] [RESULT] 0 credentials found",
+    "[2026-04-07 15:07:50.533] ============================================================"
+  ]
+}

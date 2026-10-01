@@ -1,0 +1,73 @@
+{
+  "poc_id": "POC-07",
+  "poc_name": "Script Runner Remote Code Execution",
+  "mitre_attack": "T1059, T1190",
+  "target": "localhost:2902",
+  "timestamp": "2026-04-07T10:42:58.495269",
+  "steps": [
+    {
+      "step": 1,
+      "action": "API enumeration",
+      "result": "SUCCESS",
+      "endpoints": 1
+    },
+    {
+      "step": 3,
+      "action": "Reverse shell demo",
+      "url": "http://localhost:2900/script-api/running-script",
+      "status": 404,
+      "response": ""
+    }
+  ],
+  "success": true,
+  "endpoints_found": [
+    {
+      "url": "http://localhost:2900/api/scripts",
+      "method": "GET",
+      "status": 200,
+      "response_sample": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\" />\n    <title>OpenC3</title>\n\n    <link\n      rel=\"preload\"\n      href=\"/fonts/materialdesignic"
+    }
+  ],
+  "log": [
+    "[2026-04-07 10:42:58.495] ============================================================",
+    "[2026-04-07 10:42:58.495] POC-07: Script Runner 遠端程式碼執行",
+    "[2026-04-07 10:42:58.495] ============================================================",
+    "[2026-04-07 10:42:58.495] \n[STEP 1] 列舉 Script Runner API / Enumerating...",
+    "[2026-04-07 10:42:58.496] [-] http://localhost:2902/script-api/scripts failed: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.496] [-] http://localhost:2902/script-api/running-script failed: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.496] [-] http://localhost:2902/script-api/completed-scripts failed: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.497] [-] http://localhost:2902/script-api/breakpoints/all failed: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.497] [-] http://localhost:2902/api/scripts failed: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.497] [-] http://localhost:2902/openc3-api/scripts failed: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.506] [401] GET http://localhost:2900/script-api/scripts (48 bytes)",
+    "[2026-04-07 10:42:58.511] [401] GET http://localhost:2900/script-api/running-script (48 bytes)",
+    "[2026-04-07 10:42:58.515] [401] GET http://localhost:2900/script-api/completed-scripts (48 bytes)",
+    "[2026-04-07 10:42:58.521] [404] GET http://localhost:2900/script-api/breakpoints/all (0 bytes)",
+    "[2026-04-07 10:42:58.525] [200] GET http://localhost:2900/api/scripts (4734 bytes)",
+    "[2026-04-07 10:42:58.532] [404] GET http://localhost:2900/openc3-api/scripts (0 bytes)",
+    "[2026-04-07 10:42:58.532] \n[STEP 2] 注入資訊收集腳本 / Injecting info-gathering script...",
+    "[2026-04-07 10:42:58.532] [*] POST http://localhost:2902/script-api/running-script (type=ruby)",
+    "[2026-04-07 10:42:58.532] [-] http://localhost:2902/script-api/running-script: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.532] [*] POST http://localhost:2902/script-api/running-script (type=python)",
+    "[2026-04-07 10:42:58.533] [-] http://localhost:2902/script-api/running-script: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.533] [*] POST http://localhost:2902/script-api/scripts (type=ruby)",
+    "[2026-04-07 10:42:58.533] [-] http://localhost:2902/script-api/scripts: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.533] [*] POST http://localhost:2902/script-api/scripts (type=python)",
+    "[2026-04-07 10:42:58.533] [-] http://localhost:2902/script-api/scripts: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.533] [*] POST http://localhost:2900/script-api/running-script (type=ruby)",
+    "[2026-04-07 10:42:58.537] [404] Response: ",
+    "[2026-04-07 10:42:58.537] [*] POST http://localhost:2900/script-api/running-script (type=python)",
+    "[2026-04-07 10:42:58.539] [404] Response: ",
+    "[2026-04-07 10:42:58.539] [*] POST http://localhost:2900/script-api/scripts (type=ruby)",
+    "[2026-04-07 10:42:58.543] [404] Response: ",
+    "[2026-04-07 10:42:58.543] [*] POST http://localhost:2900/script-api/scripts (type=python)",
+    "[2026-04-07 10:42:58.547] [404] Response: ",
+    "[2026-04-07 10:42:58.547] \n[STEP 3] 反向 Shell 能力展示 / Reverse shell capability demo...",
+    "[2026-04-07 10:42:58.547] [-] http://localhost:2902/script-api/running-script: HTTPConnectionPool(host='localhost', port=2902): Max retries exceeded with url: ",
+    "[2026-04-07 10:42:58.550] [404] Shell demo: ",
+    "[2026-04-07 10:42:58.550] \n============================================================",
+    "[2026-04-07 10:42:58.550] [RESULT] POC-07 成功 / SUCCESS",
+    "[2026-04-07 10:42:58.550] [PROOF] 發現 1 個可用端點",
+    "[2026-04-07 10:42:58.550] ============================================================"
+  ]
+}

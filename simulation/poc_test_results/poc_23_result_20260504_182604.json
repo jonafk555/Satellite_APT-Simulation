@@ -1,0 +1,211 @@
+{
+  "poc_id": "POC-23",
+  "finding_id": "CS-06",
+  "name": "cFS Build Hardening Configuration Audit",
+  "mitre": [
+    "T1203",
+    "T1068"
+  ],
+  "sparta": [
+    "EX-0001.02"
+  ],
+  "started": "2026-05-04T18:26:04.197673",
+  "cfs_root": "/home/hostlocal/satellite/cFS",
+  "cmake_files_scanned": 216,
+  "per_file_results": {
+    "cfe/cmake/sample_defs/arch_build_custom.cmake": {
+      "-fstack-protector-strong": false,
+      "-fPIE": false,
+      "-pie": false,
+      "-D_FORTIFY_SOURCE=2": false,
+      "-Wl,-z,relro": false,
+      "-Wl,-z,now": false,
+      "-fcf-protection": false,
+      "-fstack-clash-protection": false,
+      "-D_GLIBCXX_ASSERTIONS": false,
+      "-fsanitize=address": false,
+      "-Wno-stringop-overflow": false,
+      "-Wno-stringop-truncation": true,
+      "-Wno-format-overflow": false,
+      "-Wno-format-truncation": true
+    },
+    "cfe/cmake/sample_defs/global_build_options.cmake": {
+      "-fstack-protector-strong": false,
+      "-fPIE": false,
+      "-pie": false,
+      "-D_FORTIFY_SOURCE=2": false,
+      "-Wl,-z,relro": false,
+      "-Wl,-z,now": false,
+      "-fcf-protection": false,
+      "-fstack-clash-protection": false,
+      "-D_GLIBCXX_ASSERTIONS": false,
+      "-fsanitize=address": true,
+      "-Wno-stringop-overflow": true,
+      "-Wno-stringop-truncation": true,
+      "-Wno-format-overflow": true,
+      "-Wno-format-truncation": true
+    }
+  },
+  "missing_flags": [
+    {
+      "flag": "-fstack-protector-strong",
+      "name": "Stack Canary",
+      "impact": "Prevents stack buffer overflow exploitation"
+    },
+    {
+      "flag": "-fPIE",
+      "name": "PIE (ASLR)",
+      "impact": "Randomises binary load address"
+    },
+    {
+      "flag": "-pie",
+      "name": "pie linker flag",
+      "impact": "Required with -fPIE to produce PIE binary"
+    },
+    {
+      "flag": "-D_FORTIFY_SOURCE=2",
+      "name": "FORTIFY_SOURCE=2",
+      "impact": "Adds bounds checking to glibc string/IO functions"
+    },
+    {
+      "flag": "-Wl,-z,relro",
+      "name": "RELRO",
+      "impact": "Makes .got.plt read-only after dynamic linking"
+    },
+    {
+      "flag": "-Wl,-z,now",
+      "name": "Bind-Now (Full RELRO)",
+      "impact": "Forces eager symbol resolution for full RELRO"
+    },
+    {
+      "flag": "-fcf-protection",
+      "name": "Intel CET / CFI",
+      "impact": "Control-flow integrity (endbr64)"
+    },
+    {
+      "flag": "-fstack-clash-protection",
+      "name": "Stack Clash Protection",
+      "impact": "Prevents stack-clash attacks"
+    },
+    {
+      "flag": "-D_GLIBCXX_ASSERTIONS",
+      "name": "libstdc++ assertions",
+      "impact": "C++ bounds checking"
+    }
+  ],
+  "present_flags": [
+    "-fsanitize=address"
+  ],
+  "active_suppressions": [
+    "-Wno-stringop-overflow",
+    "-Wno-stringop-truncation",
+    "-Wno-format-overflow",
+    "-Wno-format-truncation"
+  ],
+  "global_build_options_path": "/home/hostlocal/satellite/cFS/cfe/cmake/sample_defs/global_build_options.cmake",
+  "global_build_options_content": "#\n# Example global_build_options.cmake\n# ----------------------------------\n#\n# This may set global definitions that apply to ALL targets in ALL scopes,\n# including FSW code that is cross-compiled for a target as well as code\n# built for the development host itself (native).\n#\n# As such, it should only invoke basic commands that have wide applicability,\n# such as \"add_definitions()\" for macro definitions that should be set\n# globally.  It should not include any compiler-specific options that might\n# change between compiler vendors or target processor families.\n#\n\n# If the OMIT_DEPRECATED flag is specified, then define the respective macros\n# that omit the deprecated features from the build.  This is conditional in this\n# example for CI purposes, so it can be tested both ways.  Most projects would\n# likely set this only one way.\nset(OMIT_DEPRECATED $ENV{OMIT_DEPRECATED} CACHE STRING \"Omit deprecated elements\")\nif (OMIT_DEPRECATED)\n  message (STATUS \"OMIT_DEPRECATED=true: Not including deprecated elements in build\")\n  add_definitions(-DCFE_OMIT_DEPRECATED_6_8 -DCFE_OMIT_DEPRECATED_6_7 -DCFE_OMIT_DEPRECATED_6_6 -DOSAL_OMIT_DEPRECATED)\n  set(MISSION_RESOURCEID_MODE \"STRICT\") # more type safe, but less backward compatible\nelse()\n  message (STATUS \"OMIT_DEPRECATED=false: Deprecated elements included in build\")\n  set(MISSION_RESOURCEID_MODE \"SIMPLE\") # less type safe, but more backward compatible\nendif (OMIT_DEPRECATED)\n\n# Address Sanitizer option.  This enables the ASAN library that is available\n# in recent versions of GCC - although it may depend on additional packages being\n# installed, depending on development host OS/version.\nset(ENABLE_ASAN $ENV{ENABLE_ASAN} CACHE BOOL \"Enable address sanitizer\")\nif (ENABLE_ASAN)\n  add_compile_options(-fsanitize=address -fsanitize-recover=address)\n  add_link_options(-fsanitize=address)\nendif(ENABLE_ASAN)\n\n# The stringop/format truncation and overflow warnings tend to produce lots of false positives\n# CFE code is designed to handle/tolerate string truncation so it is generally not a real issue\nif (\"${CMAKE_C_COMPILER_ID}\" STREQUAL \"GNU\" AND CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL 8.0.0)\n  add_compile_options(\n    -Wno-stringop-overflow\n    -Wno-stringop-truncation\n    -Wno-format-overflow\n    -Wno-format-truncation\n  )\nendif()\n\n",
+  "container_hardening_missing": [
+    "security_opt: no-new-privileges",
+    "cap_drop: ALL",
+    "seccomp profile",
+    "apparmor profile"
+  ],
+  "binary_checks": [],
+  "success": true,
+  "log": [
+    "[2026-05-04 18:26:04.197] POC-23 (CS-06) — cFS Build Hardening Audit",
+    "[2026-05-04 18:26:04.197] cFS root: /home/hostlocal/satellite/cFS",
+    "[2026-05-04 18:26:04.197] ============================================================",
+    "[2026-05-04 18:26:04.197] PHASE A — Scan all CMakeLists.txt / .cmake for hardening flags",
+    "[2026-05-04 18:26:04.197] ============================================================",
+    "[2026-05-04 18:26:04.207] [+] Found 216 cmake files to scan",
+    "[2026-05-04 18:26:04.213] \n[SUMMARY] Hardening flag presence across all cmake files:",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -fstack-protector-strong            (Stack Canary)",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -fPIE                               (PIE (ASLR))",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -pie                                (pie linker flag)",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -D_FORTIFY_SOURCE=2                 (FORTIFY_SOURCE=2)",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -Wl,-z,relro                        (RELRO)",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -Wl,-z,now                          (Bind-Now (Full RELRO))",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -fcf-protection                     (Intel CET / CFI)",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -fstack-clash-protection            (Stack Clash Protection)",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING  -D_GLIBCXX_ASSERTIONS               (libstdc++ assertions)",
+    "[2026-05-04 18:26:04.213]   [✓] FOUND    -fsanitize=address                  (AddressSanitizer (ASAN))",
+    "[2026-05-04 18:26:04.213] \n[!] 9 hardening flags MISSING",
+    "[2026-05-04 18:26:04.213] \n[SUMMARY] Warning suppressions (active masking):",
+    "[2026-05-04 18:26:04.213]   [!] ACTIVE   -Wno-stringop-overflow",
+    "[2026-05-04 18:26:04.213]   [!] ACTIVE   -Wno-stringop-truncation",
+    "[2026-05-04 18:26:04.213]   [!] ACTIVE   -Wno-format-overflow",
+    "[2026-05-04 18:26:04.213]   [!] ACTIVE   -Wno-format-truncation",
+    "[2026-05-04 18:26:04.213] \n============================================================",
+    "[2026-05-04 18:26:04.213] PHASE B — global_build_options.cmake detailed review",
+    "[2026-05-04 18:26:04.213] ============================================================",
+    "[2026-05-04 18:26:04.213] [+] File: /home/hostlocal/satellite/cFS/cfe/cmake/sample_defs/global_build_options.cmake",
+    "[2026-05-04 18:26:04.213] [+] Contents:",
+    "[2026-05-04 18:26:04.213]     #",
+    "[2026-05-04 18:26:04.213]     # Example global_build_options.cmake",
+    "[2026-05-04 18:26:04.213]     # ----------------------------------",
+    "[2026-05-04 18:26:04.213]     #",
+    "[2026-05-04 18:26:04.213]     # This may set global definitions that apply to ALL targets in ALL scopes,",
+    "[2026-05-04 18:26:04.213]     # including FSW code that is cross-compiled for a target as well as code",
+    "[2026-05-04 18:26:04.213]     # built for the development host itself (native).",
+    "[2026-05-04 18:26:04.213]     #",
+    "[2026-05-04 18:26:04.213]     # As such, it should only invoke basic commands that have wide applicability,",
+    "[2026-05-04 18:26:04.213]     # such as \"add_definitions()\" for macro definitions that should be set",
+    "[2026-05-04 18:26:04.213]     # globally.  It should not include any compiler-specific options that might",
+    "[2026-05-04 18:26:04.213]     # change between compiler vendors or target processor families.",
+    "[2026-05-04 18:26:04.213]     #",
+    "[2026-05-04 18:26:04.213]     ",
+    "[2026-05-04 18:26:04.213]     # If the OMIT_DEPRECATED flag is specified, then define the respective macros",
+    "[2026-05-04 18:26:04.213]     # that omit the deprecated features from the build.  This is conditional in this",
+    "[2026-05-04 18:26:04.213]     # example for CI purposes, so it can be tested both ways.  Most projects would",
+    "[2026-05-04 18:26:04.213]     # likely set this only one way.",
+    "[2026-05-04 18:26:04.213]     set(OMIT_DEPRECATED $ENV{OMIT_DEPRECATED} CACHE STRING \"Omit deprecated elements\")",
+    "[2026-05-04 18:26:04.213]     if (OMIT_DEPRECATED)",
+    "[2026-05-04 18:26:04.213]       message (STATUS \"OMIT_DEPRECATED=true: Not including deprecated elements in build\")",
+    "[2026-05-04 18:26:04.213]       add_definitions(-DCFE_OMIT_DEPRECATED_6_8 -DCFE_OMIT_DEPRECATED_6_7 -DCFE_OMIT_DEPRECATED_6_6 -DOSAL_OMIT_DEPRECATED)",
+    "[2026-05-04 18:26:04.213]       set(MISSION_RESOURCEID_MODE \"STRICT\") # more type safe, but less backward compatible",
+    "[2026-05-04 18:26:04.213]     else()",
+    "[2026-05-04 18:26:04.213]       message (STATUS \"OMIT_DEPRECATED=false: Deprecated elements included in build\")",
+    "[2026-05-04 18:26:04.213]       set(MISSION_RESOURCEID_MODE \"SIMPLE\") # less type safe, but more backward compatible",
+    "[2026-05-04 18:26:04.213]     endif (OMIT_DEPRECATED)",
+    "[2026-05-04 18:26:04.213]     ",
+    "[2026-05-04 18:26:04.213]     # Address Sanitizer option.  This enables the ASAN library that is available",
+    "[2026-05-04 18:26:04.213]     # in recent versions of GCC - although it may depend on additional packages being",
+    "[2026-05-04 18:26:04.213]     # installed, depending on development host OS/version.",
+    "[2026-05-04 18:26:04.213]     set(ENABLE_ASAN $ENV{ENABLE_ASAN} CACHE BOOL \"Enable address sanitizer\")",
+    "[2026-05-04 18:26:04.213]     if (ENABLE_ASAN)",
+    "[2026-05-04 18:26:04.213]       add_compile_options(-fsanitize=address -fsanitize-recover=address)",
+    "[2026-05-04 18:26:04.213]       add_link_options(-fsanitize=address)",
+    "[2026-05-04 18:26:04.213]     endif(ENABLE_ASAN)",
+    "[2026-05-04 18:26:04.213]     ",
+    "[2026-05-04 18:26:04.213]     # The stringop/format truncation and overflow warnings tend to produce lots of false positives",
+    "[2026-05-04 18:26:04.213]     # CFE code is designed to handle/tolerate string truncation so it is generally not a real issue",
+    "[2026-05-04 18:26:04.213]     if (\"${CMAKE_C_COMPILER_ID}\" STREQUAL \"GNU\" AND CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL 8.0.0)",
+    "[2026-05-04 18:26:04.213]       add_compile_options(",
+    "[2026-05-04 18:26:04.213]         -Wno-stringop-overflow",
+    "[2026-05-04 18:26:04.213]         -Wno-stringop-truncation",
+    "[2026-05-04 18:26:04.213]         -Wno-format-overflow",
+    "[2026-05-04 18:26:04.213]         -Wno-format-truncation",
+    "[2026-05-04 18:26:04.213]       )",
+    "[2026-05-04 18:26:04.213]     endif()",
+    "[2026-05-04 18:26:04.213]     ",
+    "[2026-05-04 18:26:04.213] \n[!] ASAN is only enabled via environment variable ENABLE_ASAN=1",
+    "[2026-05-04 18:26:04.213] [!] Default build has NO memory safety mitigations enabled",
+    "[2026-05-04 18:26:04.213] \n============================================================",
+    "[2026-05-04 18:26:04.213] PHASE C — Check Docker compose for container-level hardening",
+    "[2026-05-04 18:26:04.213] ============================================================",
+    "[2026-05-04 18:26:04.213] [+] Checking: /home/hostlocal/satellite/cosmos-project/compose.yaml",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING security_opt: no-new-privileges",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING cap_drop: ALL",
+    "[2026-05-04 18:26:04.213]   [✓] PRESENT read_only filesystem",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING seccomp profile",
+    "[2026-05-04 18:26:04.213]   [✗] MISSING apparmor profile",
+    "[2026-05-04 18:26:04.213] \n============================================================",
+    "[2026-05-04 18:26:04.213] PHASE D — Binary hardening check via readelf (checksec-style)",
+    "[2026-05-04 18:26:04.213] ============================================================",
+    "[2026-05-04 18:26:04.234]   [-] /cf/core-cpu1: not found in container cfs",
+    "[2026-05-04 18:26:04.251]   [-] /cFS/build/exe/cpu1/core-cpu1: not found in container cfs",
+    "[2026-05-04 18:26:04.251] [*] No binary check performed (docker unavailable or binary not found)",
+    "[2026-05-04 18:26:04.251] [*] Manual: docker exec <cfs_container> readelf -d /cf/core-cpu1"
+  ]
+}

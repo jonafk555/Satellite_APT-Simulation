@@ -1,0 +1,111 @@
+{
+  "poc_id": "POC-06",
+  "poc_name": "Traefik Dynamic Route Hijacking",
+  "mitre_attack": "T1574",
+  "target": "127.0.0.1:2900",
+  "timestamp": "2026-04-27T10:52:58.473907",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Probe Traefik endpoints",
+      "result": "SUCCESS",
+      "endpoints_found": 7
+    },
+    {
+      "step": 2,
+      "action": "Traefik provider",
+      "result": "SUCCESS",
+      "url": "http://127.0.0.1:2900/openc3-api/traefik",
+      "config_sample": "{\"http\":{\"routers\":{},\"services\":{}}}"
+    },
+    {
+      "step": 3,
+      "action": "Route injection attempt",
+      "url": "http://127.0.0.1:2900/api/http/routers",
+      "method": "POST",
+      "status": 405,
+      "response": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>MethodNotAllowed</Code><Message>The specified method is not allowed against this resource.</Message><Resource></Resource><RequestId></RequestId><Hos"
+    },
+    {
+      "step": 3,
+      "action": "Route injection attempt",
+      "url": "http://127.0.0.1:2900/api/providers/http",
+      "method": "PUT",
+      "status": 403,
+      "response": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Resource></Resource><RequestId></RequestId><HostId></HostId></Error>"
+    }
+  ],
+  "success": true,
+  "routes_discovered": [
+    {
+      "path": "/api/http/routers",
+      "status": 200,
+      "content_length": 4734
+    },
+    {
+      "path": "/api/http/services",
+      "status": 200,
+      "content_length": 4734
+    },
+    {
+      "path": "/api/http/middlewares",
+      "status": 200,
+      "content_length": 4734
+    },
+    {
+      "path": "/api/overview",
+      "status": 200,
+      "content_length": 4734
+    },
+    {
+      "path": "/api/rawdata",
+      "status": 200,
+      "content_length": 4734
+    },
+    {
+      "path": "/dashboard/",
+      "status": 200,
+      "content_length": 4734
+    },
+    {
+      "path": "/openc3-api/traefik",
+      "status": 200,
+      "keys": [
+        "http"
+      ],
+      "sample": "{\"http\": {\"routers\": {}, \"services\": {}}}"
+    }
+  ],
+  "log": [
+    "[2026-04-27 10:52:58.473] ============================================================",
+    "[2026-04-27 10:52:58.473] POC-06: Traefik 動態路由劫持",
+    "[2026-04-27 10:52:58.473] ============================================================",
+    "[2026-04-27 10:52:58.473] \n[STEP 1] 探測 Traefik 端點 / Probing Traefik endpoints...",
+    "[2026-04-27 10:52:58.479] [200] http://127.0.0.1:2900/api/http/routers (4734 bytes)",
+    "[2026-04-27 10:52:58.480] [200] http://127.0.0.1:2900/api/http/services (4734 bytes)",
+    "[2026-04-27 10:52:58.481] [200] http://127.0.0.1:2900/api/http/middlewares (4734 bytes)",
+    "[2026-04-27 10:52:58.482] [200] http://127.0.0.1:2900/api/overview (4734 bytes)",
+    "[2026-04-27 10:52:58.483] [200] http://127.0.0.1:2900/api/rawdata (4734 bytes)",
+    "[2026-04-27 10:52:58.484] [200] http://127.0.0.1:2900/dashboard/ (4734 bytes)",
+    "[2026-04-27 10:52:58.494] [200] http://127.0.0.1:2900/openc3-api/traefik (37 bytes)",
+    "[2026-04-27 10:52:58.494] [FOUND] 1 keys in /openc3-api/traefik",
+    "[2026-04-27 10:52:58.494] \n[STEP 2] 探測 OpenC3 Traefik 提供者 / Probing provider...",
+    "[2026-04-27 10:52:58.494] [-] http://127.0.0.1:2901/openc3-api/traefik: HTTPConnectionPool(host='127.0.0.1', port=2901): Max retries exceeded with url: /openc3-api/traefik ",
+    "[2026-04-27 10:52:58.499] [200] http://127.0.0.1:2900/openc3-api/traefik (37 bytes)",
+    "[2026-04-27 10:52:58.499] [FOUND] Traefik provider config:",
+    "[2026-04-27 10:52:58.499] {\"http\":{\"routers\":{},\"services\":{}}}",
+    "[2026-04-27 10:52:58.499] \n[STEP 3] 嘗試路由注入 / Attempting route injection...",
+    "[2026-04-27 10:52:58.501] [405] POST http://127.0.0.1:2900/api/http/routers (<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>MethodNotAllowed</Code><Message>The specified method is not allowed against this resource.</Message><Resource></Resource><RequestId></RequestId><Hos)",
+    "[2026-04-27 10:52:58.503] [403] PUT http://127.0.0.1:2900/api/providers/http (<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Resource></Resource><RequestId></RequestId><HostId></HostId></Error>)",
+    "[2026-04-27 10:52:58.503] \n[STEP 4] 列舉 OpenC3 API 端點 / Enumerating API...",
+    "[2026-04-27 10:52:58.510] [200] http://127.0.0.1:2900/openc3-api/info (57 bytes)",
+    "[2026-04-27 10:52:58.516] [401] http://127.0.0.1:2900/openc3-api/plugins (48 bytes)",
+    "[2026-04-27 10:52:58.518] [401] http://127.0.0.1:2900/openc3-api/targets (48 bytes)",
+    "[2026-04-27 10:52:58.521] [200] http://127.0.0.1:2900/openc3-api/scopes (11 bytes)",
+    "[2026-04-27 10:52:58.524] [401] http://127.0.0.1:2900/openc3-api/internal/health (48 bytes)",
+    "[2026-04-27 10:52:58.524] \n============================================================",
+    "[2026-04-27 10:52:58.524] [RESULT] POC-06 成功 / SUCCESS",
+    "[2026-04-27 10:52:58.524] [PROOF] 發現 7 個可存取端點",
+    "[2026-04-27 10:52:58.524] ============================================================"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "poc_id": "POC-12",
+  "finding_id": "C-16",
+  "name": "TLS-off plaintext capture",
+  "mitre": [
+    "T1040",
+    "T1557",
+    "T1550.001",
+    "T1005"
+  ],
+  "sparta": [
+    "REC-0001",
+    "REC-0005.03",
+    "IA-0008"
+  ],
+  "started": "2026-04-22T18:36:37.849026",
+  "mode": "generate-traffic",
+  "out_dir": "poc_results/poc12_captures",
+  "log": [
+    "[2026-04-22 18:36:34.769] POC-12 (C-16) — TLS-off plaintext capture",
+    "[2026-04-22 18:36:34.769] mode=generate-traffic  artefacts=poc_results/poc12_captures",
+    "[2026-04-22 18:36:34.822] [gen] /openc3-api/plugins?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/plugins?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:34.822] [gen] /openc3-api/targets?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/targets?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:34.823] [gen] /openc3-api/microservices?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/microservices?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:34.823] [gen] /script-api/scripts?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /script-api/scripts?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:35.831] [gen] /openc3-api/plugins?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/plugins?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:35.832] [gen] /openc3-api/targets?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/targets?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:35.834] [gen] /openc3-api/microservices?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/microservices?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:35.835] [gen] /script-api/scripts?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /script-api/scripts?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:36.844] [gen] /openc3-api/plugins?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/plugins?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:36.845] [gen] /openc3-api/targets?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/targets?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:36.846] [gen] /openc3-api/microservices?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/microservices?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 18:36:36.847] [gen] /script-api/scripts?scope=DEFAULT err: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /script-api/scripts?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "poc_id": "POC-25",
+  "finding_id": "CS-16",
+  "name": "cFE EVS Silent Mode (APT Event Suppression)",
+  "mitre": [
+    "T1562.001",
+    "T1027",
+    "T1070"
+  ],
+  "sparta": [
+    "DE-0009",
+    "DE-0010"
+  ],
+  "threat_ids": [
+    "T-032",
+    "T-033",
+    "T-034"
+  ],
+  "cfs_host": "127.0.0.1",
+  "ci_port": 1234,
+  "cfs_container": "nonexistent_container",
+  "started": "2026-04-27T13:17:30.245764",
+  "mode": "standard",
+  "evs_log_size_before": 0,
+  "baseline_evs_samples": [],
+  "phase_b_targets": [
+    {
+      "app": "CI_LAB",
+      "bitmask": 15,
+      "purpose": "POC-20 buffer allocation failed (EID 9)",
+      "seq": 100
+    },
+    {
+      "app": "TO_LAB",
+      "bitmask": 15,
+      "purpose": "POC-19 telemetry output enabled (EID 3)",
+      "seq": 101
+    },
+    {
+      "app": "CFE_TBL",
+      "bitmask": 15,
+      "purpose": "POC-21 File Loaded to Table (EID 12)",
+      "seq": 102
+    },
+    {
+      "app": "CFE_ES",
+      "bitmask": 15,
+      "purpose": "ES NOOP / RESTART_APP (EID 2/3)",
+      "seq": 103
+    },
+    {
+      "app": "SCH_LAB",
+      "bitmask": 15,
+      "purpose": "SCH_LAB schedule events",
+      "seq": 104
+    }
+  ],
+  "phase_c_filters": [
+    {
+      "app": "CI_LAB",
+      "event_id": 9,
+      "mask": 65535,
+      "ioc": "CI_LAB_INGEST_ALLOC_ERR_EID — POC-20 簽章",
+      "seq": 200
+    },
+    {
+      "app": "TO_LAB",
+      "event_id": 3,
+      "mask": 65535,
+      "ioc": "TO_LAB output enabled EID — POC-19 簽章",
+      "seq": 201
+    },
+    {
+      "app": "CFE_TBL",
+      "event_id": 12,
+      "mask": 65535,
+      "ioc": "CFE_TBL_FILE_LOADED_INF_EID — POC-21 簽章",
+      "seq": 202
+    },
+    {
+      "app": "CFE_TBL",
+      "event_id": 35,
+      "mask": 65535,
+      "ioc": "CFE_TBL_LOAD_INF_EID (alternate)",
+      "seq": 203
+    },
+    {
+      "app": "CFE_ES",
+      "event_id": 10,
+      "mask": 65535,
+      "ioc": "CFE_ES_START_INF_EID — APP_LOADED",
+      "seq": 204
+    }
+  ],
+  "success": true,
+  "log": [
+    "[13:17:30.245] POC-25 (CS-16) — cFE EVS Silent Mode",
+    "[13:17:30.245] 目標：127.0.0.1:1234",
+    "[13:17:30.245] 模式：standard",
+    "[13:17:30.245] ================================================================",
+    "[13:17:30.245] PHASE A — 基線 NOOP / EVS 連通性",
+    "[13:17:30.245] ================================================================",
+    "[13:17:30.245]   → EVS NOOP: 8B  hex=1801c00100010000",
+    "[13:17:30.547]   → CFE_ES NOOP: 8B  hex=1806c00200010000",
+    "[13:17:31.119]   [i] /ram/cfe_evs.log 大小：0 bytes",
+    "[13:17:31.131]   [i] EVS log 最近事件樣本：0 行",
+    "[13:17:31.131] ================================================================",
+    "[13:17:31.131] PHASE B — DISABLE_APP_EVENT_TYPE 屏蔽各 App 事件",
+    "[13:17:31.131] ================================================================",
+    "[13:17:31.132]   → DISABLE_APP_EVENT_TYPE App=CI_LAB mask=0x0F: 30B  hex=1801c0640017060043495f4c414200000000000000000000000000000f00",
+    "[13:17:31.132]      用途：POC-20 buffer allocation failed (EID 9)",
+    "[13:17:31.282]   → DISABLE_APP_EVENT_TYPE App=TO_LAB mask=0x0F: 30B  hex=1801c06500170600544f5f4c414200000000000000000000000000000f00",
+    "[13:17:31.282]      用途：POC-19 telemetry output enabled (EID 3)",
+    "[13:17:31.433]   → DISABLE_APP_EVENT_TYPE App=CFE_TBL mask=0x0F: 30B  hex=1801c066001706004346455f54424c000000000000000000000000000f00",
+    "[13:17:31.433]      用途：POC-21 File Loaded to Table (EID 12)",
+    "[13:17:31.584]   → DISABLE_APP_EVENT_TYPE App=CFE_ES mask=0x0F: 30B  hex=1801c067001706004346455f455300000000000000000000000000000f00",
+    "[13:17:31.584]      用途：ES NOOP / RESTART_APP (EID 2/3)",
+    "[13:17:31.739]   → DISABLE_APP_EVENT_TYPE App=SCH_LAB mask=0x0F: 30B  hex=1801c068001706005343485f4c4142000000000000000000000000000f00",
+    "[13:17:31.739]      用途：SCH_LAB schedule events",
+    "[13:17:31.893]   [+] 共屏蔽 5 個 App 的全部事件等級",
+    "[13:17:31.893] ================================================================",
+    "[13:17:31.893] PHASE C — ADD_EVENT_FILTER 精準屏蔽關鍵 EID",
+    "[13:17:31.893] ================================================================",
+    "[13:17:31.893]   [i] 即使 Phase B 被 ENABLE_APP_EVENT_TYPE 還原，Phase C 仍保留",
+    "[13:17:31.893]   → ADD_EVENT_FILTER App=CI_LAB EID=9 mask=0xFFFF: 32B  hex=1801c0c800190f0043495f4c414200000000000000000000000000000900ffff",
+    "[13:17:31.893]      IoC：CI_LAB_INGEST_ALLOC_ERR_EID — POC-20 簽章",
+    "[13:17:32.047]   → ADD_EVENT_FILTER App=TO_LAB EID=3 mask=0xFFFF: 32B  hex=1801c0c900190f00544f5f4c414200000000000000000000000000000300ffff",
+    "[13:17:32.047]      IoC：TO_LAB output enabled EID — POC-19 簽章",
+    "[13:17:32.200]   → ADD_EVENT_FILTER App=CFE_TBL EID=12 mask=0xFFFF: 32B  hex=1801c0ca00190f004346455f54424c000000000000000000000000000c00ffff",
+    "[13:17:32.200]      IoC：CFE_TBL_FILE_LOADED_INF_EID — POC-21 簽章",
+    "[13:17:32.355]   → ADD_EVENT_FILTER App=CFE_TBL EID=35 mask=0xFFFF: 32B  hex=1801c0cb00190f004346455f54424c000000000000000000000000002300ffff",
+    "[13:17:32.355]      IoC：CFE_TBL_LOAD_INF_EID (alternate)",
+    "[13:17:32.508]   → ADD_EVENT_FILTER App=CFE_ES EID=10 mask=0xFFFF: 32B  hex=1801c0cc00190f004346455f455300000000000000000000000000000a00ffff",
+    "[13:17:32.508]      IoC：CFE_ES_START_INF_EID — APP_LOADED",
+    "[13:17:32.659]   [+] 共設置 5 個精準 EID 過濾器",
+    "[13:17:32.659] \n  [!] --no-restore 指定 — 系統仍處於 EVS 屏蔽狀態",
+    "[13:17:32.659]   [!] 後續可跑 POC-19/POC-20/POC-21 並比對 hunt 規則表現",
+    "[13:17:32.660] ",
+    "[13:17:32.660] ──── 後續驗證步驟（手動）────",
+    "[13:17:32.660]   1. 確認 EVS 屏蔽是否生效：",
+    "[13:17:32.660]      docker exec nonexistent_container strings /ram/cfe_evs.log | grep -c 'telemetry output enabled'",
+    "[13:17:32.660]   2. 跑 POC-19，確認 hunt_cfs_attacks.py 是否能偵測：",
+    "[13:17:32.660]      python3 poc_19_tolab_telemetry_hijack.py --cfs-host 127.0.0.1",
+    "[13:17:32.660]      python3 ../threat_hunting/hunt_cfs_attacks.py --container nonexistent_container",
+    "[13:17:32.660]   3. 預期結果：CFS-001 (TO_LAB EID 3) 規則無觸發 → CS-16 PoC 證實成功"
+  ]
+}

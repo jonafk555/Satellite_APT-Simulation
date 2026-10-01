@@ -1,0 +1,245 @@
+{
+  "poc_id": "POC-11",
+  "finding_id": "C-03+C-10",
+  "name": "S3 bucket takeover + log deletion",
+  "mitre": [
+    "T1078.001",
+    "T1530",
+    "T1485",
+    "T1565.001",
+    "T1554",
+    "T1070.002"
+  ],
+  "sparta": [
+    "EXF-0003.02",
+    "IMP-0004",
+    "IMP-0001",
+    "EX-0012.01"
+  ],
+  "started": "2026-04-23T10:27:06.946078",
+  "endpoint": "http://172.18.0.7:9000",
+  "mode": "cleanup",
+  "buckets": [
+    ".iam",
+    "config",
+    "logs",
+    "tools"
+  ],
+  "inventory": {
+    ".iam": {
+      "error": "An error occurred (InvalidBucketName) when calling the ListObjectsV2 operation: The specified bucket is not valid.",
+      "versioning_err": "An error occurred (InvalidBucketName) when calling the GetBucketVersioning operation: The specified bucket is not valid.",
+      "object_lock": "disabled (InvalidBucketName)"
+    },
+    "config": {
+      "count": 188,
+      "size": 22427211,
+      "samples": [
+        {
+          "key": "DEFAULT/microservices/DEFAULT__COMMANDLOG__EXAMPLE/example_target.rb",
+          "size": 4322,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__COMMANDLOG__TEMPLATED/scpi_target.rb",
+          "size": 2488,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__DECOM__EXAMPLE/example_target.rb",
+          "size": 4322,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__DECOM__TEMPLATED/scpi_target.rb",
+          "size": 2488,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__PACKETLOG__EXAMPLE/example_target.rb",
+          "size": 4322,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__PACKETLOG__TEMPLATED/scpi_target.rb",
+          "size": 2488,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__TSDB__EXAMPLE/example_target.rb",
+          "size": 4322,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__TSDB__TEMPLATED/scpi_target.rb",
+          "size": 2488,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__USER__OPENC3-EXAMPLE/example_target.rb",
+          "size": 4322,
+          "modified": "2026-04-23T02:25:12+00:00"
+        },
+        {
+          "key": "DEFAULT/microservices/DEFAULT__USER__OPENC3-TEMPLATED/scpi_target.rb",
+          "size": 2488,
+          "modified": "2026-04-23T02:25:12+00:00"
+        }
+      ],
+      "versioning_err": "An error occurred (VersioningNotConfigured) when calling the GetBucketVersioning operation: Versioning has not been configured for the gateway.",
+      "object_lock": "disabled (ObjectLockConfigurationNotFoundError)"
+    },
+    "logs": {
+      "count": 184,
+      "size": 165664507,
+      "samples": [
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST/20260423/20260423012520300904213__20260423013450121645101__DEFAULT__INST__ALL__rt__raw.bin.gz",
+          "size": 450,
+          "modified": "2026-04-23T01:35:21+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST/20260423/20260423013529124031495__20260423013958124840621__DEFAULT__INST__ALL__rt__raw.bin.gz",
+          "size": 412,
+          "modified": "2026-04-23T01:50:38+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST/20260423/20260423015043987475851__20260423020032293231687__DEFAULT__INST__ALL__rt__raw.bin.gz",
+          "size": 430,
+          "modified": "2026-04-23T02:00:50+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST/20260423/20260423020111293991925__20260423020814293447544__DEFAULT__INST__ALL__rt__raw.bin.gz",
+          "size": 450,
+          "modified": "2026-04-23T02:15:25+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST/20260423/20260423021537935745024__20260423022357934187021__DEFAULT__INST__ALL__rt__raw.bin.gz",
+          "size": 469,
+          "modified": "2026-04-23T02:24:04+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST2/20260423/20260423012520152281000__20260423013450026964000__DEFAULT__INST2__ALL__rt__raw.bin.gz",
+          "size": 451,
+          "modified": "2026-04-23T01:35:21+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST2/20260423/20260423013529032003000__20260423013958024510000__DEFAULT__INST2__ALL__rt__raw.bin.gz",
+          "size": 412,
+          "modified": "2026-04-23T01:50:38+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST2/20260423/20260423015043904815000__20260423020032210180000__DEFAULT__INST2__ALL__rt__raw.bin.gz",
+          "size": 432,
+          "modified": "2026-04-23T02:00:50+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST2/20260423/20260423020111200324000__20260423020814196957000__DEFAULT__INST2__ALL__rt__raw.bin.gz",
+          "size": 451,
+          "modified": "2026-04-23T02:15:26+00:00"
+        },
+        {
+          "key": "DEFAULT/raw_logs/cmd/INST2/20260423/20260423021537843439000__20260423022357839318000__DEFAULT__INST2__ALL__rt__raw.bin.gz",
+          "size": 471,
+          "modified": "2026-04-23T02:24:04+00:00"
+        }
+      ],
+      "versioning_err": "An error occurred (VersioningNotConfigured) when calling the GetBucketVersioning operation: Versioning has not been configured for the gateway.",
+      "object_lock": "disabled (ObjectLockConfigurationNotFoundError)"
+    },
+    "tools": {
+      "count": 2500,
+      "size": 74385902,
+      "samples": [
+        {
+          "key": "admin/ArrayWidget-D2UrA5Db-92223b8fd1a9f9cd9ecf.js",
+          "size": 2751,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/ArrayplotWidget-CDNRxI2F-fc57713d80ec9853bbcb.js",
+          "size": 3425,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/BarColumn-nSFR2LZF-4adbffc3d360d806983a.js",
+          "size": 3731,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/BlockWidget-C-WB0Q2m-9ba184978d712899be75.js",
+          "size": 3017,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/ButtonWidget-rS7sVb7m-bc965ab9810b64890749.js",
+          "size": 9859,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/CanvasWidget-DuWolVCW-18ffa3e721d078d2f761.js",
+          "size": 1169,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/CanvasdotWidget-B42YizA1-83a458c13d352a84703b.js",
+          "size": 535,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/CanvasimageWidget-DMHdDTSs-dc266c442e67446107a7.js",
+          "size": 1501,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/CanvasimagevalueWidget-ns-5S1HA-ef5b179815ea52bf534b.js",
+          "size": 2651,
+          "modified": "2026-04-23T02:25:10+00:00"
+        },
+        {
+          "key": "admin/CanvaslabelWidget-DElES3gU-fcb2d2956a86e12495da.js",
+          "size": 616,
+          "modified": "2026-04-23T02:25:10+00:00"
+        }
+      ],
+      "versioning_err": "An error occurred (VersioningNotConfigured) when calling the GetBucketVersioning operation: Versioning has not been configured for the gateway.",
+      "object_lock": "disabled (ObjectLockConfigurationNotFoundError)"
+    }
+  },
+  "success": true,
+  "log": [
+    "[2026-04-23 10:27:06.946] POC-11 (C-03/C-10) — Versitygw/Minio bucket takeover",
+    "[2026-04-23 10:27:06.946] Endpoint: http://172.18.0.7:9000  AccessKey: openc3bucket",
+    "[2026-04-23 10:27:06.972] ================================================================",
+    "[2026-04-23 10:27:06.972] PHASE A — S3 authentication probe",
+    "[2026-04-23 10:27:06.972] ================================================================",
+    "[2026-04-23 10:27:06.974] [+] list_buckets -> 4 buckets: ['.iam', 'config', 'logs', 'tools']",
+    "[2026-04-23 10:27:06.974] \n================================================================",
+    "[2026-04-23 10:27:06.974] PHASE B — Enumerate buckets + object inventory",
+    "[2026-04-23 10:27:06.974] ================================================================",
+    "[2026-04-23 10:27:06.979] [-] .iam list failed: An error occurred (InvalidBucketName) when calling the ListObjectsV2 operation: The specified bucket is not valid.",
+    "[2026-04-23 10:27:06.992] [+] config          188 objects     21901.6 KiB",
+    "[2026-04-23 10:27:06.992]          4322 B  DEFAULT/microservices/DEFAULT__COMMANDLOG__EXAMPLE/example_target.rb",
+    "[2026-04-23 10:27:06.992]          2488 B  DEFAULT/microservices/DEFAULT__COMMANDLOG__TEMPLATED/scpi_target.rb",
+    "[2026-04-23 10:27:06.992]          4322 B  DEFAULT/microservices/DEFAULT__DECOM__EXAMPLE/example_target.rb",
+    "[2026-04-23 10:27:06.992]          2488 B  DEFAULT/microservices/DEFAULT__DECOM__TEMPLATED/scpi_target.rb",
+    "[2026-04-23 10:27:06.992]          4322 B  DEFAULT/microservices/DEFAULT__PACKETLOG__EXAMPLE/example_target.rb",
+    "[2026-04-23 10:27:07.001] [+] logs            184 objects    161781.7 KiB",
+    "[2026-04-23 10:27:07.001]           450 B  DEFAULT/raw_logs/cmd/INST/20260423/20260423012520300904213__20260423013450121645101__DEFAULT__INST__ALL__rt__raw.bin.gz",
+    "[2026-04-23 10:27:07.001]           412 B  DEFAULT/raw_logs/cmd/INST/20260423/20260423013529124031495__20260423013958124840621__DEFAULT__INST__ALL__rt__raw.bin.gz",
+    "[2026-04-23 10:27:07.001]           430 B  DEFAULT/raw_logs/cmd/INST/20260423/20260423015043987475851__20260423020032293231687__DEFAULT__INST__ALL__rt__raw.bin.gz",
+    "[2026-04-23 10:27:07.001]           450 B  DEFAULT/raw_logs/cmd/INST/20260423/20260423020111293991925__20260423020814293447544__DEFAULT__INST__ALL__rt__raw.bin.gz",
+    "[2026-04-23 10:27:07.001]           469 B  DEFAULT/raw_logs/cmd/INST/20260423/20260423021537935745024__20260423022357934187021__DEFAULT__INST__ALL__rt__raw.bin.gz",
+    "[2026-04-23 10:27:07.094] [+] tools          2500 objects     72642.5 KiB",
+    "[2026-04-23 10:27:07.095]          2751 B  admin/ArrayWidget-D2UrA5Db-92223b8fd1a9f9cd9ecf.js",
+    "[2026-04-23 10:27:07.095]          3425 B  admin/ArrayplotWidget-CDNRxI2F-fc57713d80ec9853bbcb.js",
+    "[2026-04-23 10:27:07.095]          3731 B  admin/BarColumn-nSFR2LZF-4adbffc3d360d806983a.js",
+    "[2026-04-23 10:27:07.095]          3017 B  admin/BlockWidget-C-WB0Q2m-9ba184978d712899be75.js",
+    "[2026-04-23 10:27:07.095]          9859 B  admin/ButtonWidget-rS7sVb7m-bc965ab9810b64890749.js",
+    "[2026-04-23 10:27:07.097] [+] .iam object-lock DISABLED (code=InvalidBucketName) — C-10 holds",
+    "[2026-04-23 10:27:07.099] [+] config object-lock DISABLED (code=ObjectLockConfigurationNotFoundError) — C-10 holds",
+    "[2026-04-23 10:27:07.100] [+] logs object-lock DISABLED (code=ObjectLockConfigurationNotFoundError) — C-10 holds",
+    "[2026-04-23 10:27:07.101] [+] tools object-lock DISABLED (code=ObjectLockConfigurationNotFoundError) — C-10 holds",
+    "[2026-04-23 10:27:07.102] [+] removed s3://tools/poc11/poisoned_beacon.html"
+  ]
+}

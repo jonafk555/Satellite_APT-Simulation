@@ -1,0 +1,34 @@
+{
+  "poc_id": "POC-01",
+  "poc_name": "Redis Config Tampering + CONFIG REWRITE Persistence",
+  "mitre_attack": [
+    "T1547",
+    "T1562.001",
+    "T1565.001"
+  ],
+  "target": "127.0.0.1:6379",
+  "timestamp": "2026-05-04T15:09:25.846581",
+  "attack_strategy": "dual-user",
+  "phases": {},
+  "steps": [
+    {
+      "step": 2,
+      "result": "FAIL"
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "log": [
+    "[2026-05-04 15:09:25.846] ======================================================================",
+    "[2026-05-04 15:09:25.846] POC-01: Redis 設定竄改 + CONFIG REWRITE 持久化",
+    "[2026-05-04 15:09:25.846] POC-01: Redis Config Tampering + CONFIG REWRITE Persistence",
+    "[2026-05-04 15:09:25.846] Target: 127.0.0.1:6379",
+    "[2026-05-04 15:09:25.846] Write user: openc3 / Admin user: admin",
+    "[2026-05-04 15:09:25.846] ======================================================================",
+    "[2026-05-04 15:09:25.846] \n[STEP 1] 連線 Redis (寫入用戶) / Connecting write user...",
+    "[2026-05-04 15:09:32.405] [FAIL] Cannot connect as 'openc3': Error 111 connecting to 127.0.0.1:6379. Connection refused.",
+    "[2026-05-04 15:09:32.405] \n[STEP 2] 連線 Redis (管理員) / Connecting admin user...",
+    "[2026-05-04 15:09:36.033] [FAIL] Cannot connect as 'admin': Error 111 connecting to 127.0.0.1:6379. Connection refused.",
+    "[2026-05-04 15:09:36.033] [FAIL] 無管理員連線 / No admin connection"
+  ]
+}

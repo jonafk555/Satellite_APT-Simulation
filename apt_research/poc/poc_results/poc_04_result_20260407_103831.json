@@ -1,0 +1,25 @@
+{
+  "poc_id": "POC-04",
+  "poc_name": "Telemetry Stream Forgery via Redis XADD",
+  "mitre_attack": "T1565.002",
+  "target": "localhost:6380",
+  "timestamp": "2026-04-07T10:38:23.284521",
+  "steps": [
+    {
+      "step": 1,
+      "result": "FAIL",
+      "error": "Error 111 connecting to localhost:6380. Connection refused."
+    }
+  ],
+  "success": false,
+  "injected_packets": [],
+  "log": [
+    "[2026-04-07 10:38:23.284] ============================================================",
+    "[2026-04-07 10:38:23.284] POC-04: 遙測資料流偽造 / Telemetry Stream Forgery",
+    "[2026-04-07 10:38:23.284] ============================================================",
+    "[2026-04-07 10:38:23.284] \n[STEP 1] 連線到 Redis Ephemeral...",
+    "[2026-04-07 10:38:27.849] [FAIL] Error 111 connecting to localhost:6380. Connection refused.",
+    "[2026-04-07 10:38:27.849] [INFO] Trying persistent Redis on port 6379...",
+    "[2026-04-07 10:38:31.235] [FAIL] Error 111 connecting to localhost:6379. Connection refused."
+  ]
+}

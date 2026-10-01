@@ -1,0 +1,29 @@
+{
+  "poc_id": "POC-02",
+  "poc_name": "Redis ACL Hidden Backdoor User Creation",
+  "mitre_attack": "T1136, T1098",
+  "target": "127.0.0.1:6379",
+  "timestamp": "2026-05-04T15:09:36.130840",
+  "backdoor_user": "svc_monitor",
+  "steps": [
+    {
+      "step": 1,
+      "result": "FAIL"
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "cleanup_required": true,
+  "cleanup_command": "python3 poc_02_cleanup.py --redis-host 127.0.0.1 --redis-port 6379 --redis-user admin --redis-password adminpassword --backdoor-user svc_monitor",
+  "log": [
+    "[2026-05-04 15:09:36.130] ======================================================================",
+    "[2026-05-04 15:09:36.130] POC-02: Redis ACL 隱藏後門使用者（攻擊腳本）",
+    "[2026-05-04 15:09:36.130] POC-02: Redis ACL Hidden Backdoor User (ATTACK ONLY)",
+    "[2026-05-04 15:09:36.130] Target: 127.0.0.1:6379",
+    "[2026-05-04 15:09:36.130] Backdoor user: svc_monitor",
+    "[2026-05-04 15:09:36.130] ⚠ 此腳本不會自動清理，請手動執行 poc_02_cleanup.py",
+    "[2026-05-04 15:09:36.130] ======================================================================",
+    "[2026-05-04 15:09:36.130] \n[STEP 1] 連線到 Redis / Connecting...",
+    "[2026-05-04 15:09:38.476] [FAIL] Cannot connect as 'admin': Error 111 connecting to 127.0.0.1:6379. Connection refused."
+  ]
+}

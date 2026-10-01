@@ -1,0 +1,46 @@
+{
+  "poc_id": "POC-09",
+  "finding_id": "C-08",
+  "name": "openc3-operator volume persistence",
+  "mitre": [
+    "T1574.002",
+    "T1543",
+    "T1546"
+  ],
+  "sparta": [
+    "PER-0002.06",
+    "IMP-0003"
+  ],
+  "started": "2026-05-04T18:25:31.693220",
+  "plugin_dir": "/home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs",
+  "mode": "attack",
+  "steps": [],
+  "primitive2_original_sha256": "2c28db9a89d61bceca80d4bfb8a27cb382e4a240c9001be92fc56b10eacc4cbc",
+  "primitive2_tampered_sha256": "2c28db9a89d61bceca80d4bfb8a27cb382e4a240c9001be92fc56b10eacc4cbc",
+  "primitive2": {
+    "path": "/home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs/plugin_instance.json",
+    "new_ip": "127.0.0.1",
+    "backup": "/home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs/plugin_instance.json.poc09.bak"
+  },
+  "success": true,
+  "primitives_deployed": [
+    2,
+    3
+  ],
+  "log": [
+    "[2026-05-04 18:25:31.693] ================================================================",
+    "[2026-05-04 18:25:31.693] POC-09 (C-08) — volume persistence via ./plugins/DEFAULT/",
+    "[2026-05-04 18:25:31.693] Target plugin dir: /home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs",
+    "[2026-05-04 18:25:31.693] ================================================================",
+    "[2026-05-04 18:25:31.693] [!] no writable targets/*/lib under /home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs",
+    "[2026-05-04 18:25:31.693] [*] Primitive 2 — current plugin_instance.json sha256 = 2c28db9a89d61bceca80d4bfb8a27cb382e4a240c9001be92fc56b10eacc4cbc",
+    "[2026-05-04 18:25:31.693] [+] variables.ip: '127.0.0.1' -> '127.0.0.1'",
+    "[2026-05-04 18:25:31.693] [+] tampered sha256 = 2c28db9a89d61bceca80d4bfb8a27cb382e4a240c9001be92fc56b10eacc4cbc",
+    "[2026-05-04 18:25:31.693] [*] microservice already injected",
+    "[2026-05-04 18:25:31.693] \n[*] Next openc3.sh restart (or init container run) will activate the persistence.",
+    "[2026-05-04 18:25:31.693] [*] Verify:  cat /tmp/poc09_persistence_beacon.json",
+    "[2026-05-04 18:25:31.693] \n================================================================",
+    "[2026-05-04 18:25:31.693] [RESULT] success=True",
+    "[2026-05-04 18:25:31.693] ================================================================"
+  ]
+}

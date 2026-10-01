@@ -1,0 +1,23 @@
+{
+  "poc_id": "POC-02",
+  "poc_name": "Redis ACL Hidden Backdoor User Creation",
+  "mitre_attack": "T1136, T1098",
+  "target": "172.18.0.3:6379",
+  "timestamp": "2026-04-07T10:20:39.399588",
+  "steps": [
+    {
+      "step": 1,
+      "result": "FAIL",
+      "error": "invalid username-password pair or user is disabled."
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "log": [
+    "[2026-04-07 10:20:39.399] ============================================================",
+    "[2026-04-07 10:20:39.399] POC-02: Redis ACL 隱藏後門使用者",
+    "[2026-04-07 10:20:39.399] ============================================================",
+    "[2026-04-07 10:20:39.399] \n[STEP 1] 連線到 Redis...",
+    "[2026-04-07 10:20:47.849] [FAIL] invalid username-password pair or user is disabled."
+  ]
+}

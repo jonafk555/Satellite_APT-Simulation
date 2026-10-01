@@ -1,0 +1,26 @@
+{
+  "poc_id": "POC-13",
+  "finding_id": "C-05",
+  "name": "QuestDB weak auth + data manipulation",
+  "mitre": [
+    "T1078.001",
+    "T1530",
+    "T1485",
+    "T1565.001"
+  ],
+  "sparta": [
+    "REC-0005.03",
+    "IMP-0004",
+    "IMP-0001"
+  ],
+  "started": "2026-04-26T20:06:47.657648",
+  "success": false,
+  "log": [
+    "[2026-04-26 20:06:47.657] POC-13 (C-05) — QuestDB HTTP exploit",
+    "[2026-04-26 20:06:47.657] Target: http://127.0.0.1:9000  user=openc3quest",
+    "[2026-04-26 20:06:47.657] ============================================================",
+    "[2026-04-26 20:06:47.657] PHASE A — QuestDB auth probe + table enumeration",
+    "[2026-04-26 20:06:47.657] ============================================================",
+    "[2026-04-26 20:06:47.658] [!] connection/auth failed: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /exec?query=SELECT+version%28%29 (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "poc_id": "POC-12",
+  "finding_id": "C-16",
+  "name": "TLS-off plaintext capture",
+  "mitre": [
+    "T1040",
+    "T1557",
+    "T1550.001",
+    "T1005"
+  ],
+  "sparta": [
+    "REC-0001",
+    "REC-0005.03",
+    "IA-0008"
+  ],
+  "started": "2026-05-04T18:25:46.152849",
+  "mode": "generate-traffic",
+  "out_dir": "/home/hostlocal/satellite/poc_test/poc/poc_test_results/poc12_captures",
+  "log": [
+    "[2026-05-04 18:25:42.916] POC-12 (C-16) — TLS-off plaintext capture",
+    "[2026-05-04 18:25:42.916] mode=generate-traffic  artefacts=/home/hostlocal/satellite/poc_test/poc/poc_test_results/poc12_captures",
+    "[2026-05-04 18:25:42.963] [gen] GET /openc3-api/plugins?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:42.966] [gen] GET /openc3-api/targets?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:42.969] [gen] GET /openc3-api/microservices?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:42.985] [gen] GET /script-api/scripts?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:44.006] [gen] GET /openc3-api/plugins?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:44.029] [gen] GET /openc3-api/targets?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:44.052] [gen] GET /openc3-api/microservices?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:44.070] [gen] GET /script-api/scripts?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:45.096] [gen] GET /openc3-api/plugins?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:45.105] [gen] GET /openc3-api/targets?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:45.110] [gen] GET /openc3-api/microservices?scope=DEFAULT -> 200",
+    "[2026-05-04 18:25:45.151] [gen] GET /script-api/scripts?scope=DEFAULT -> 200"
+  ]
+}

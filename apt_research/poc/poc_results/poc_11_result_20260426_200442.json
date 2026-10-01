@@ -1,0 +1,31 @@
+{
+  "poc_id": "POC-11",
+  "finding_id": "C-03+C-10",
+  "name": "S3 bucket takeover + log deletion",
+  "mitre": [
+    "T1078.001",
+    "T1530",
+    "T1485",
+    "T1565.001",
+    "T1554",
+    "T1070.002"
+  ],
+  "sparta": [
+    "EXF-0003.02",
+    "IMP-0004",
+    "IMP-0001",
+    "EX-0012.01"
+  ],
+  "started": "2026-04-26T20:04:34.347784",
+  "endpoint": "http://127.0.0.1:9000",
+  "mode": "recon",
+  "success": false,
+  "log": [
+    "[2026-04-26 20:04:34.347] POC-11 (C-03/C-10) — Versitygw/Minio bucket takeover",
+    "[2026-04-26 20:04:34.347] Endpoint: http://127.0.0.1:9000  AccessKey: openc3bucket",
+    "[2026-04-26 20:04:34.383] ================================================================",
+    "[2026-04-26 20:04:34.384] PHASE A — S3 authentication probe",
+    "[2026-04-26 20:04:34.384] ================================================================",
+    "[2026-04-26 20:04:42.103] [!] cannot reach S3 endpoint: Could not connect to the endpoint URL: \"http://127.0.0.1:9000/\""
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "poc_id": "POC-01",
+  "poc_name": "Redis CONFIG SET Arbitrary File Write",
+  "poc_name_zh": "Redis CONFIG SET 任意檔案寫入",
+  "mitre_attack": "T1547",
+  "target": "172.18.0.3:6379",
+  "timestamp": "2026-04-07T12:09:07.132612",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Connect",
+      "result": "FAIL",
+      "error": "User admin has no permissions to run the 'info' command"
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "log": [
+    "[2026-04-07 12:09:07.132] ============================================================",
+    "[2026-04-07 12:09:07.132] POC-01: Redis CONFIG SET Arbitrary File Write",
+    "[2026-04-07 12:09:07.132] POC-01: Redis CONFIG SET 任意檔案寫入",
+    "[2026-04-07 12:09:07.132] Target: 172.18.0.3:6379",
+    "[2026-04-07 12:09:07.132] ============================================================",
+    "[2026-04-07 12:09:07.132] \n[STEP 1] Connecting to Redis / 連線到 Redis...",
+    "[2026-04-07 12:09:07.134] [FAIL] Cannot connect to Redis: User admin has no permissions to run the 'info' command / 無法連線到 Redis"
+  ]
+}

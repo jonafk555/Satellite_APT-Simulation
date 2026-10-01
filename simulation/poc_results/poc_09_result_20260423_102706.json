@@ -1,0 +1,30 @@
+{
+  "poc_id": "POC-09",
+  "finding_id": "C-08",
+  "name": "openc3-operator volume persistence",
+  "mitre": [
+    "T1574.002",
+    "T1543",
+    "T1546"
+  ],
+  "sparta": [
+    "PER-0002.06",
+    "IMP-0003"
+  ],
+  "started": "2026-04-23T10:27:06.867038",
+  "plugin_dir": "/home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs",
+  "mode": "cleanup",
+  "steps": [],
+  "success": true,
+  "log": [
+    "[2026-04-23 10:27:06.867] ================================================================",
+    "[2026-04-23 10:27:06.867] POC-09 (C-08) — volume persistence via ./plugins/DEFAULT/",
+    "[2026-04-23 10:27:06.867] Target plugin dir: /home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs",
+    "[2026-04-23 10:27:06.867] ================================================================",
+    "[2026-04-23 10:27:06.867] [+] restored /home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs/plugin_instance.json from plugin_instance.json.poc09.bak",
+    "[2026-04-23 10:27:06.867] [*] no poc09 traces found",
+    "[2026-04-23 10:27:06.867] \n================================================================",
+    "[2026-04-23 10:27:06.867] [RESULT] success=True",
+    "[2026-04-23 10:27:06.867] ================================================================"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "poc_id": "POC-01",
+  "poc_name": "Redis CONFIG SET Arbitrary File Write",
+  "mitre_attack": "T1547",
+  "target": "172.18.0.3:6379",
+  "timestamp": "2026-04-07T14:22:49.496500",
+  "attack_strategy": "dual-user",
+  "steps": [
+    {
+      "step": "1-2",
+      "action": "Dual connection established",
+      "result": "SUCCESS",
+      "write_user": "openc3",
+      "admin_user": "admin",
+      "write_connected": true,
+      "admin_connected": true
+    },
+    {
+      "step": 3,
+      "action": "Read CONFIG",
+      "result": "SUCCESS",
+      "original_dir": "/data",
+      "original_dbfilename": "dump.rdb"
+    },
+    {
+      "step": 4,
+      "action": "Store payload via write user",
+      "result": "SUCCESS",
+      "key": "poc01:crontab:injection",
+      "bytes": 90
+    },
+    {
+      "step": 5,
+      "result": "FAIL",
+      "error": "CONFIG SET failed (possibly related to argument 'dir') - can't set protected config"
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "log": [
+    "[2026-04-07 14:22:49.496] ======================================================================",
+    "[2026-04-07 14:22:49.496] POC-01: Redis CONFIG SET 任意檔案寫入 (Arbitrary File Write)",
+    "[2026-04-07 14:22:49.496] Target: 172.18.0.3:6379",
+    "[2026-04-07 14:22:49.496] Write user: openc3 / Admin user: admin",
+    "[2026-04-07 14:22:49.496] ======================================================================",
+    "[2026-04-07 14:22:49.496] \n[STEP 1] 連線到 Redis (寫入用戶) / Connecting as write user...",
+    "[2026-04-07 14:22:49.498] [SUCCESS] Connected as 'openc3' (PING OK) / 以 'openc3' 身份連線成功",
+    "[2026-04-07 14:22:49.498] \n[STEP 2] 連線到 Redis (管理員用戶) / Connecting as admin user...",
+    "[2026-04-07 14:22:49.499] [INFO] PING denied for 'admin', trying ACL WHOAMI fallback...",
+    "[2026-04-07 14:22:49.499] [SUCCESS] Connected as 'admin' (CONFIG GET OK) / 以 'admin' 身份連線成功",
+    "[2026-04-07 14:22:49.499] \n[STEP 3] 讀取當前 CONFIG / Reading current CONFIG (via admin)...",
+    "[2026-04-07 14:22:49.499] [SUCCESS] Original dir: /data",
+    "[2026-04-07 14:22:49.499] [SUCCESS] Original dbfilename: dump.rdb",
+    "[2026-04-07 14:22:49.499] \n[STEP 4] 注入 payload 到 Redis key / Injecting payload (via write user)...",
+    "[2026-04-07 14:22:49.499] [SUCCESS] Payload stored in 'poc01:crontab:injection' (90 bytes)",
+    "[2026-04-07 14:22:49.499] \n[STEP 5] CONFIG SET dir (via admin) / 透過管理員設定 dir...",
+    "[2026-04-07 14:22:49.499] [FAIL] CONFIG SET dir failed: CONFIG SET failed (possibly related to argument 'dir') - can't set protected config"
+  ]
+}

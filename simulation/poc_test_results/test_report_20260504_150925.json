@@ -1,0 +1,358 @@
+{
+  "timestamp": "20260504_150925",
+  "config": {
+    "redis": "127.0.0.1:6379",
+    "cfs": "127.0.0.1:1234",
+    "cosmos": "http://127.0.0.1:2900"
+  },
+  "summary": {
+    "total": 31,
+    "passed": 17,
+    "failed": 14
+  },
+  "results": [
+    {
+      "poc_id": "POC-01",
+      "name": "Redis CONFIG 竄改",
+      "script": "poc_01_redis_config_write.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": "[2026-05-04 15:09:32.405] [FAIL] Cannot connect as 'openc3': Error 111 connecting to 127.0.0.1:6379. Connection refused.\n[2026-05-04 15:09:36.033] [FAIL] Cannot connect as 'admin': Error 111 connecting to 127.0.0.1:6379. Connection refused.\n[2026-05-04 15:09:36.033] [FAIL] 無管理員連線 / No admin connection",
+      "duration_sec": 10.27,
+      "evidence_file": "poc_01_result_20260504_150936.json"
+    },
+    {
+      "poc_id": "POC-02",
+      "name": "Redis ACL 後門",
+      "script": "poc_02_redis_acl_backdoor.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": "[2026-05-04 15:09:38.476] [FAIL] Cannot connect as 'admin': Error 111 connecting to 127.0.0.1:6379. Connection refused.",
+      "duration_sec": 2.44,
+      "evidence_file": "poc_02_result_20260504_150938.json"
+    },
+    {
+      "poc_id": "POC-03",
+      "name": "cFS 命令注入",
+      "script": "poc_03_cfs_command_injection.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 7.24,
+      "evidence_file": "poc_03_result_20260504_150945.json"
+    },
+    {
+      "poc_id": "POC-04",
+      "name": "遙測偽造",
+      "script": "poc_04_telemetry_forgery.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": "[2026-05-04 15:09:53.290] [FAIL] Error 111 connecting to 127.0.0.1:6380. Connection refused.\n[2026-05-04 15:09:58.913] [FAIL] Error 111 connecting to 127.0.0.1:6379. Connection refused.",
+      "duration_sec": 13.16,
+      "evidence_file": "poc_04_result_20260504_150958.json"
+    },
+    {
+      "poc_id": "POC-05",
+      "name": "憑證收割",
+      "script": "poc_05_credential_harvest.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 3.07,
+      "evidence_file": "poc_05_result_20260504_151002.json"
+    },
+    {
+      "poc_id": "POC-06",
+      "name": "Traefik 路由劫持",
+      "script": "poc_06_traefik_route_hijack.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.09,
+      "evidence_file": "poc_06_result_20260504_151002.json"
+    },
+    {
+      "poc_id": "POC-07",
+      "name": "Script Runner RCE",
+      "script": "poc_07_scriptrunner_rce.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": "[2026-05-04 15:10:02.190] [-] http://127.0.0.1:2902/script-api/scripts failed: HTTPConnectionPool(host='127.0.0.1', port=2902): Max retries exceeded with url:\n[2026-05-04 15:10:02.190] [-] http://127.0.0.1:2902/script-api/running-script failed: HTTPConnectionPool(host='127.0.0.1', port=2902): Max retries exceeded with url:\n[2026-05-04 15:10:02.190] [-] http://127.0.0.1:2902/script-api/completed-scripts failed: HTTPConnectionPool(host='127.0.0.1', port=2902): Max retries exceeded with url:\n[2026-05-04 15:10:02.191] [-] http://127.0.0.1:2902/script-api/breakpoints/all failed: HTTPConnectionPool(host='127.0.0.1', port=2902): Max retries exceeded with url:\n[2026-05-04 15:10:02.191] [-] http://127.0.0.1:2902/api/scripts failed: HTTPConnectionPool(host='127.0.0.1', port=2902): Max retries exceeded with url:\n[2026-05-04 15:10:02.191] [-] http://127.0.0.1:2902/openc3-api/scripts failed: HTTPConnectionPool(host='127.0.0.1', port=2902): Max retries exceeded with url:\n[2026-05-04 15:10:02.223] [404] http://127.0.0.1:2900/script-api/running-script - injection failed\n[2026-05-04 15:10:02.225] [404] http://127.0.0.1:2900/script-api/running-script - injection failed\n[2026-05-04 15:10:02.227] [404] http://127.0.0.1:2900/script-api/scripts - injection failed\n[2026-05-04 15:10:02.230] [404] http://127.0.0.1:2900/script-api/scripts - injection failed",
+      "duration_sec": 0.1,
+      "evidence_file": "poc_07_result_20260504_151002.json"
+    },
+    {
+      "poc_id": "POC-08",
+      "name": "惡意 Plugin 安裝",
+      "script": "poc_08_plugin_malicious_install.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.06,
+      "evidence_file": "poc_08_result_20260504_151002.json"
+    },
+    {
+      "poc_id": "POC-09",
+      "name": "Volume 後門",
+      "script": "poc_09_operator_volume_backdoor.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.01,
+      "evidence_file": "poc_09_result_20260504_151002.json"
+    },
+    {
+      "poc_id": "POC-10",
+      "name": "Secret Key 偽造",
+      "script": "poc_10_secret_key_forgery.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.13,
+      "evidence_file": "poc_10_result_20260504_151002.json"
+    },
+    {
+      "poc_id": "POC-11",
+      "name": "S3 Bucket 接管",
+      "script": "poc_11_s3_bucket_takeover.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 7.39,
+      "evidence_file": "poc_11_result_20260504_151009.json"
+    },
+    {
+      "poc_id": "POC-12",
+      "name": "TLS 明文嗅探",
+      "script": "poc_12_tls_plaintext_sniff.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 3.27,
+      "evidence_file": "poc_12_result_20260504_151013.json"
+    },
+    {
+      "poc_id": "POC-13",
+      "name": "QuestDB 利用",
+      "script": "poc_13_questdb_exploit.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": "[2026-05-04 15:10:13.235] [!] connection/auth failed: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /exec?query=SELECT+version%28%29 (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+      "duration_sec": 0.06,
+      "evidence_file": "poc_13_result_20260504_151013.json"
+    },
+    {
+      "poc_id": "POC-14",
+      "name": "Redis Token 竄改",
+      "script": "poc_14_redis_token_tampering.py",
+      "status": "EXIT_ERROR",
+      "success": false,
+      "error": "exit code=1",
+      "error_detail": "Traceback (most recent call last):\nConnectionRefusedError: [Errno 111] Connection refused\nDuring handling of the above exception, another exception occurred:\nTraceback (most recent call last):\nlambda error: self.disconnect(error),\nraise error\nredis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connection refused.",
+      "duration_sec": 7.97,
+      "evidence_file": null
+    },
+    {
+      "poc_id": "POC-15",
+      "name": "容器重啟復活",
+      "script": "poc_15_container_restart_revival.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.05,
+      "evidence_file": "poc_15_result_20260504_151021.json"
+    },
+    {
+      "poc_id": "POC-16",
+      "name": "ScriptRunner ACL 越權",
+      "script": "poc_16_scriptrunner_acl_overreach.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": "[2026-05-04 15:10:41.483] [!] cannot connect as scriptrunner (HSET probe failed): EXC: Error 111 connecting to 127.0.0.1:6379. Connection refused.",
+      "duration_sec": 20.22,
+      "evidence_file": "poc_16_result_20260504_151041.json"
+    },
+    {
+      "poc_id": "POC-17",
+      "name": "Demo Plugin 列舉",
+      "script": "poc_17_demo_plugin_enumeration.py",
+      "status": "PASS",
+      "success": [
+        "openc3-cosmos-demo"
+      ],
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 10.62,
+      "evidence_file": "poc_17_result_20260504_151052.json"
+    },
+    {
+      "poc_id": "POC-18",
+      "name": "CCSDS 重放偽冒",
+      "script": "poc_18_ccsds_replay_spoof.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.69,
+      "evidence_file": "poc_18_result_20260504_151052.json"
+    },
+    {
+      "poc_id": "POC-19",
+      "name": "TO_LAB 遙測劫持",
+      "script": "poc_19_tolab_telemetry_hijack.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 4.34,
+      "evidence_file": "poc_19_result_20260504_151057.json"
+    },
+    {
+      "poc_id": "POC-20",
+      "name": "CI_LAB 畸形封包",
+      "script": "poc_20_cilab_malformed_packet.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.54,
+      "evidence_file": "poc_20_result_20260504_151057.json"
+    },
+    {
+      "poc_id": "POC-21",
+      "name": "SCH_LAB 排程替換",
+      "script": "poc_21_schlab_table_replace.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.04,
+      "evidence_file": "poc_21_result_20260504_151057.json"
+    },
+    {
+      "poc_id": "POC-22",
+      "name": "多 CPU 掃描",
+      "script": "poc_22_cfs_multicpu_scan.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 5.66,
+      "evidence_file": "poc_22_result_20260504_151103.json"
+    },
+    {
+      "poc_id": "POC-23",
+      "name": "建構加固稽核",
+      "script": "poc_23_build_hardening_audit.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.09,
+      "evidence_file": "poc_23_result_20260504_151103.json"
+    },
+    {
+      "poc_id": "POC-24",
+      "name": "路由後門 Plugin",
+      "script": "poc_24_route_backdoor_activate.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 0.06,
+      "evidence_file": "poc_24_result_20260504_151103.json"
+    },
+    {
+      "poc_id": "POC-25",
+      "name": "EVS 隱形模式",
+      "script": "poc_25_evs_silent_mode.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 3.57,
+      "evidence_file": "poc_25_result_20260504_151107.json"
+    },
+    {
+      "poc_id": "POC-26",
+      "name": "MM 任意讀寫",
+      "script": "poc_26_mm_arbitrary_rw.py",
+      "status": "EXIT_ERROR",
+      "success": false,
+      "error": "exit code=2",
+      "error_detail": "poc_26_mm_arbitrary_rw.py: error: unrecognized arguments: --output-dir /home/hostlocal/satellite/poc_test/poc/poc_test_results",
+      "duration_sec": 0.02,
+      "evidence_file": null
+    },
+    {
+      "poc_id": "POC-27",
+      "name": "CDS 持久植入",
+      "script": "poc_27_cds_implant.py",
+      "status": "EXIT_ERROR",
+      "success": false,
+      "error": "exit code=2",
+      "error_detail": "poc_27_cds_implant.py: error: unrecognized arguments: --output-dir /home/hostlocal/satellite/poc_test/poc/poc_test_results",
+      "duration_sec": 0.02,
+      "evidence_file": null
+    },
+    {
+      "poc_id": "POC-28",
+      "name": "ES 任意執行",
+      "script": "poc_28_es_rce.py",
+      "status": "EXIT_ERROR",
+      "success": false,
+      "error": "exit code=2",
+      "error_detail": "poc_28_es_rce.py: error: unrecognized arguments: --output-dir /home/hostlocal/satellite/poc_test/poc/poc_test_results",
+      "duration_sec": 0.02,
+      "evidence_file": null
+    },
+    {
+      "poc_id": "POC-29",
+      "name": "CS 校驗繞過",
+      "script": "poc_29_cs_bypass.py",
+      "status": "PASS",
+      "success": true,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 172.86,
+      "evidence_file": "poc_29_result_20260504_071107.json"
+    },
+    {
+      "poc_id": "POC-30",
+      "name": "CFDP 雙向後門",
+      "script": "poc_30_cfdp_backdoor.py",
+      "status": "FAIL",
+      "success": false,
+      "error": null,
+      "error_detail": null,
+      "duration_sec": 12.88,
+      "evidence_file": "poc_30_result_20260504_071400.json"
+    },
+    {
+      "poc_id": "POC-CHAIN",
+      "name": "攻擊鏈 02→03→05",
+      "script": "poc_chain_02_03_05.py",
+      "status": "NO_EVIDENCE",
+      "success": false,
+      "error": "執行完成但無證據 JSON",
+      "error_detail": "[2026-05-04 15:14:16.440] [FAIL] Cannot connect as 'admin': Error 111 connecting to 127.0.0.1:6379. Connection refused.\n[2026-05-04 15:14:28.538] [FAIL] Cannot connect as 'admin': Error 111 connecting to 127.0.0.1:6379. Connection refused.\n[2026-05-04 15:14:28.538] [FAIL] Phase 2: admin 連線失敗，跳過\n[2026-05-04 15:14:35.347] [PHASE FAIL] Phase 2 [Redis ACL Backdoor]",
+      "duration_sec": 22.21,
+      "evidence_file": null
+    }
+  ]
+}

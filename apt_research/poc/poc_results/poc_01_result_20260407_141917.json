@@ -1,0 +1,29 @@
+{
+  "poc_id": "POC-01",
+  "poc_name": "Redis CONFIG SET Arbitrary File Write",
+  "mitre_attack": "T1547",
+  "target": "172.18.0.3:6379",
+  "timestamp": "2026-04-07T14:19:17.279382",
+  "attack_strategy": "dual-user",
+  "steps": [
+    {
+      "step": 2,
+      "result": "FAIL",
+      "error": "No admin connection"
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "log": [
+    "[2026-04-07 14:19:17.279] ======================================================================",
+    "[2026-04-07 14:19:17.279] POC-01: Redis CONFIG SET 任意檔案寫入 (Arbitrary File Write)",
+    "[2026-04-07 14:19:17.279] Target: 172.18.0.3:6379",
+    "[2026-04-07 14:19:17.279] Write user: openc3 / Admin user: admin",
+    "[2026-04-07 14:19:17.279] ======================================================================",
+    "[2026-04-07 14:19:17.279] \n[STEP 1] 連線到 Redis (寫入用戶) / Connecting as write user...",
+    "[2026-04-07 14:19:17.281] [SUCCESS] Connected as 'openc3' / 以 'openc3' 身份連線成功",
+    "[2026-04-07 14:19:17.281] \n[STEP 2] 連線到 Redis (管理員用戶) / Connecting as admin user...",
+    "[2026-04-07 14:19:17.282] [FAIL] Cannot connect as 'admin': User admin has no permissions to run the 'ping' command / 以 'admin' 連線失敗",
+    "[2026-04-07 14:19:17.282] [FAIL] 無管理員連線，無法繼續 / No admin connection"
+  ]
+}

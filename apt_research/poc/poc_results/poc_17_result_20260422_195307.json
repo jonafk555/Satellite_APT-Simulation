@@ -1,0 +1,82 @@
+{
+  "poc_id": "POC-17",
+  "finding_id": "C-18",
+  "name": "Demo plugin attack surface",
+  "mitre": [
+    "T1592.002",
+    "T1583",
+    "T1210",
+    "T1190"
+  ],
+  "sparta": [
+    "REC-0003",
+    "REC-0006",
+    "EX-0001.01"
+  ],
+  "started": "2026-04-22T19:52:56.272140",
+  "demo_found_fs": [],
+  "demo_env_enabled": true,
+  "demo_udp_ports": [
+    {
+      "port": 7779,
+      "response": "timeout"
+    },
+    {
+      "port": 7780,
+      "response": "timeout"
+    },
+    {
+      "port": 7781,
+      "response": "timeout"
+    },
+    {
+      "port": 7782,
+      "response": "timeout"
+    }
+  ],
+  "success": true,
+  "log": [
+    "[2026-04-22 19:52:56.272] POC-17 (C-18) — COSMOS demo plugin attack surface",
+    "[2026-04-22 19:52:56.272] ============================================================",
+    "[2026-04-22 19:52:56.272] PHASE A — Demo plugin detection",
+    "[2026-04-22 19:52:56.272] ============================================================",
+    "[2026-04-22 19:52:56.273] [+] .env: OPENC3_DEMO=1",
+    "[2026-04-22 19:52:56.273] [*] demo plugin filesystem entries: []",
+    "[2026-04-22 19:52:56.273] [*] OPENC3_DEMO in .env: True",
+    "[2026-04-22 19:52:56.273] \n============================================================",
+    "[2026-04-22 19:52:56.273] PHASE B — API: targets, interfaces, commands",
+    "[2026-04-22 19:52:56.273] ============================================================",
+    "[2026-04-22 19:52:56.277] [-] GET /openc3-api/targets?scope=DEFAULT: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/targets?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 19:52:56.277] [-] GET /openc3-api/interfaces?scope=DEFAULT: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/interfaces?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 19:52:56.278] [-] GET /openc3-api/targets/INST/packets/commands?scope=DEFAULT: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/targets/INST/packets/commands?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 19:52:56.278] [-] GET /openc3-api/targets/INST2/packets/commands?scope=DEFAULT: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/targets/INST2/packets/commands?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 19:52:56.278] [-] GET /openc3-api/microservices?scope=DEFAULT: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/microservices?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 19:52:56.279] [-] GET /openc3-api/plugins?scope=DEFAULT: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /openc3-api/plugins?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 19:52:56.279] \n============================================================",
+    "[2026-04-22 19:52:56.279] PHASE C — Demo UDP interface probe",
+    "[2026-04-22 19:52:56.279] ============================================================",
+    "[2026-04-22 19:52:57.780] [*] UDP port 7779 open but no response (listener active)",
+    "[2026-04-22 19:52:59.281] [*] UDP port 7780 open but no response (listener active)",
+    "[2026-04-22 19:53:00.782] [*] UDP port 7781 open but no response (listener active)",
+    "[2026-04-22 19:53:02.284] [*] UDP port 7782 open but no response (listener active)",
+    "[2026-04-22 19:53:02.284] \n============================================================",
+    "[2026-04-22 19:53:02.284] PHASE D — ScriptRunner demo scripts",
+    "[2026-04-22 19:53:02.284] ============================================================",
+    "[2026-04-22 19:53:02.285] [-] GET /script-api/scripts?scope=DEFAULT: HTTPConnectionPool(host='127.0.0.1', port=2900): Max retries exceeded with url: /script-api/scripts?scope=DEFAULT (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=2900): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "[2026-04-22 19:53:02.285] [-] script list not available (auth or service down)",
+    "[2026-04-22 19:53:02.286] \n============================================================",
+    "[2026-04-22 19:53:02.286] PHASE E — Redis demo namespace keys",
+    "[2026-04-22 19:53:02.286] ============================================================",
+    "[2026-04-22 19:53:07.340] [-] Redis: Error 61 connecting to localhost:6379. Connection refused.",
+    "[2026-04-22 19:53:07.341] \n============================================================",
+    "[2026-04-22 19:53:07.341] ATTACK SURFACE SUMMARY",
+    "[2026-04-22 19:53:07.341] ============================================================",
+    "[2026-04-22 19:53:07.341]      0  Demo target commands                | Pre-defined command library — attacker knows exact MID/APID",
+    "[2026-04-22 19:53:07.341]      0  Demo interfaces active              | UDP listeners accept unauthenticated CCSDS packets (see POC-03)",
+    "[2026-04-22 19:53:07.341]      0  Demo scripts                        | ScriptRunner scripts execute Ruby/Python in operator context",
+    "[2026-04-22 19:53:07.341]      0  Redis demo keys                     | Stored state, cached creds, config blobs",
+    "[2026-04-22 19:53:07.341] \n[recommendation] Remove demo plugin before production deployment:",
+    "[2026-04-22 19:53:07.341]   Comment out OPENC3_DEMO=1 in .env AND run:",
+    "[2026-04-22 19:53:07.341]   docker exec openc3-cosmos-cmd-tlm-api /openc3/bin/openc3cli uninstall openc3-cosmos-demo"
+  ]
+}

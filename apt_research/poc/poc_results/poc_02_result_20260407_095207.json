@@ -1,0 +1,23 @@
+{
+  "poc_id": "POC-02",
+  "poc_name": "Redis ACL Hidden Backdoor User Creation",
+  "mitre_attack": "T1136, T1098",
+  "target": "0.0.0.0:6380",
+  "timestamp": "2026-04-07T09:52:03.029222",
+  "steps": [
+    {
+      "step": 1,
+      "result": "FAIL",
+      "error": "Error 111 connecting to 0.0.0.0:6380. Connection refused."
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "log": [
+    "[2026-04-07 09:52:03.029] ============================================================",
+    "[2026-04-07 09:52:03.029] POC-02: Redis ACL 隱藏後門使用者",
+    "[2026-04-07 09:52:03.029] ============================================================",
+    "[2026-04-07 09:52:03.029] \n[STEP 1] 連線到 Redis...",
+    "[2026-04-07 09:52:07.959] [FAIL] Error 111 connecting to 0.0.0.0:6380. Connection refused."
+  ]
+}

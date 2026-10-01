@@ -1,0 +1,28 @@
+{
+  "poc_id": "POC-05",
+  "poc_name": "Credential Harvesting",
+  "mitre_attack": "T1552.001",
+  "timestamp": "2026-04-07T15:06:57.437995",
+  "steps": [
+    {
+      "step": 2,
+      "result": "FAIL",
+      "error": "invalid username-password pair or user is disabled."
+    }
+  ],
+  "credentials_found": [],
+  "success": false,
+  "log": [
+    "[2026-04-07 15:06:57.438] ============================================================",
+    "[2026-04-07 15:06:57.438] POC-05: 憑證收集 / Credential Harvesting",
+    "[2026-04-07 15:06:57.438] ============================================================",
+    "[2026-04-07 15:06:57.438] \n[STEP 1] 搜尋 .env 檔案 / Searching for .env files...",
+    "[2026-04-07 15:06:57.438] [INFO] No .env credentials found via file paths",
+    "[2026-04-07 15:06:57.438] \n[STEP 2] 從 Redis 收集憑證 / Harvesting from Redis...",
+    "[2026-04-07 15:07:03.496] [FAIL] Redis connection: invalid username-password pair or user is disabled.",
+    "[2026-04-07 15:07:03.496] \n============================================================",
+    "[2026-04-07 15:07:03.496] [RESULT] 共發現 0 個憑證",
+    "[2026-04-07 15:07:03.496] [RESULT] 0 credentials found",
+    "[2026-04-07 15:07:03.496] ============================================================"
+  ]
+}

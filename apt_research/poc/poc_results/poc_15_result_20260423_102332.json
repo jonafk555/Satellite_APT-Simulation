@@ -1,0 +1,142 @@
+{
+  "poc_id": "POC-15",
+  "finding_id": "C-11",
+  "name": "restart:unless-stopped auto-revival",
+  "mitre": [
+    "T1543.003",
+    "T1547.001",
+    "T1505.003"
+  ],
+  "sparta": [
+    "PER-0002.03",
+    "IMP-0003"
+  ],
+  "started": "2026-04-23T10:23:32.929361",
+  "mode": "audit",
+  "restart_policies": {
+    "openc3-buckets": "unless-stopped",
+    "openc3-tsdb": "unless-stopped",
+    "openc3-redis": "unless-stopped",
+    "openc3-redis-ephemeral": "unless-stopped",
+    "openc3-cosmos-cmd-tlm-api": "unless-stopped",
+    "openc3-cosmos-script-runner-api": "unless-stopped",
+    "openc3-operator": "unless-stopped",
+    "openc3-traefik": "unless-stopped",
+    "openc3-cosmos-init": "on-failure"
+  },
+  "at_risk_services": [
+    "openc3-buckets",
+    "openc3-tsdb",
+    "openc3-redis",
+    "openc3-redis-ephemeral",
+    "openc3-cosmos-cmd-tlm-api",
+    "openc3-cosmos-script-runner-api",
+    "openc3-operator",
+    "openc3-traefik"
+  ],
+  "named_volumes": [
+    "openc3-tsdb-v",
+    "openc3-redis-v",
+    "openc3-redis-ephemeral-v",
+    "openc3-object-v",
+    "openc3-gems-v",
+    "openc3-cmd-tlm-api-tmp-v",
+    "openc3-script-runner-api-tmp-v",
+    "openc3-operator-tmp-v",
+    "openc3-init-tmp-v"
+  ],
+  "volumes_present": [
+    "cosmos-project_openc3-cmd-tlm-api-tmp-v",
+    "cosmos-project_openc3-gems-v",
+    "cosmos-project_openc3-init-tmp-v",
+    "cosmos-project_openc3-object-v",
+    "cosmos-project_openc3-operator-tmp-v",
+    "cosmos-project_openc3-redis-ephemeral-v",
+    "cosmos-project_openc3-redis-v",
+    "cosmos-project_openc3-script-runner-api-tmp-v",
+    "cosmos-project_openc3-tsdb-v"
+  ],
+  "impact_matrix": [
+    {
+      "service": "openc3-operator",
+      "role": "Plugin microservice host",
+      "impact": "Plugins re-load on restart → any POC-08/09 payload re-executes"
+    },
+    {
+      "service": "openc3-cosmos-init",
+      "role": "Re-installs plugins from ./plugins/DEFAULT",
+      "impact": "Drops malicious .gem on every cold start"
+    },
+    {
+      "service": "openc3-redis",
+      "role": "Credential + token store",
+      "impact": "POC-14 token tamper survives operator restart"
+    },
+    {
+      "service": "openc3-buckets",
+      "role": "S3 gateway",
+      "impact": "POC-11 poisoned tools/ file re-served after restart"
+    },
+    {
+      "service": "openc3-traefik",
+      "role": "Ingress (no TLS)",
+      "impact": "plaintext capture continues uninterrupted after restart"
+    }
+  ],
+  "success": true,
+  "log": [
+    "[2026-04-23 10:23:32.929] POC-15 (C-11) — container restart persistence",
+    "[2026-04-23 10:23:32.929] ============================================================",
+    "[2026-04-23 10:23:32.929] PHASE A — Restart policy audit",
+    "[2026-04-23 10:23:32.929] ============================================================",
+    "[2026-04-23 10:23:32.937]   ⚠️  openc3-buckets                           restart=unless-stopped",
+    "[2026-04-23 10:23:32.937]   ⚠️  openc3-tsdb                              restart=unless-stopped",
+    "[2026-04-23 10:23:32.937]   ⚠️  openc3-redis                             restart=unless-stopped",
+    "[2026-04-23 10:23:32.937]   ⚠️  openc3-redis-ephemeral                   restart=unless-stopped",
+    "[2026-04-23 10:23:32.937]   ⚠️  openc3-cosmos-cmd-tlm-api                restart=unless-stopped",
+    "[2026-04-23 10:23:32.937]   ⚠️  openc3-cosmos-script-runner-api          restart=unless-stopped",
+    "[2026-04-23 10:23:32.937]   ⚠️  openc3-operator                          restart=unless-stopped",
+    "[2026-04-23 10:23:32.937]   ⚠️  openc3-traefik                           restart=unless-stopped",
+    "[2026-04-23 10:23:32.937]       openc3-cosmos-init                       restart=on-failure",
+    "[2026-04-23 10:23:32.937] \n[+] 8/9 services with restart:unless-stopped: ['openc3-buckets', 'openc3-tsdb', 'openc3-redis', 'openc3-redis-ephemeral', 'openc3-cosmos-cmd-tlm-api', 'openc3-cosmos-script-runner-api', 'openc3-operator', 'openc3-traefik']",
+    "[2026-04-23 10:23:32.937] \n[*] 9 named volumes (persist across 'docker compose down'):",
+    "[2026-04-23 10:23:32.937]     openc3-tsdb-v",
+    "[2026-04-23 10:23:32.937]     openc3-redis-v",
+    "[2026-04-23 10:23:32.937]     openc3-redis-ephemeral-v",
+    "[2026-04-23 10:23:32.937]     openc3-object-v",
+    "[2026-04-23 10:23:32.937]     openc3-gems-v",
+    "[2026-04-23 10:23:32.937]     openc3-cmd-tlm-api-tmp-v",
+    "[2026-04-23 10:23:32.937]     openc3-script-runner-api-tmp-v",
+    "[2026-04-23 10:23:32.937]     openc3-operator-tmp-v",
+    "[2026-04-23 10:23:32.937]     openc3-init-tmp-v",
+    "[2026-04-23 10:23:32.937] \n============================================================",
+    "[2026-04-23 10:23:32.937] PHASE C — Volume persistence across compose down",
+    "[2026-04-23 10:23:32.937] ============================================================",
+    "[2026-04-23 10:23:32.949] [+] 9 openc3 volumes currently present:",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-cmd-tlm-api-tmp-v",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-gems-v",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-init-tmp-v",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-object-v",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-operator-tmp-v",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-redis-ephemeral-v",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-redis-v",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-script-runner-api-tmp-v",
+    "[2026-04-23 10:23:32.949]     cosmos-project_openc3-tsdb-v",
+    "[2026-04-23 10:23:32.949] \n[*] Note: `docker compose down` (WITHOUT --volumes) will NOT",
+    "[2026-04-23 10:23:32.949]     remove these volumes. Malicious plugin files placed via",
+    "[2026-04-23 10:23:32.949]     POC-08/09 survive full stack teardown and re-up.",
+    "[2026-04-23 10:23:32.949] \n============================================================",
+    "[2026-04-23 10:23:32.949] PHASE D — SPARTA persistence impact matrix",
+    "[2026-04-23 10:23:32.949] ============================================================",
+    "[2026-04-23 10:23:32.949]   ✓ openc3-operator                        | Plugin microservice host",
+    "[2026-04-23 10:23:32.949]     Impact: Plugins re-load on restart → any POC-08/09 payload re-executes",
+    "[2026-04-23 10:23:32.949]     openc3-cosmos-init                     | Re-installs plugins from ./plugins/DEFAULT",
+    "[2026-04-23 10:23:32.949]     Impact: Drops malicious .gem on every cold start",
+    "[2026-04-23 10:23:32.949]   ✓ openc3-redis                           | Credential + token store",
+    "[2026-04-23 10:23:32.949]     Impact: POC-14 token tamper survives operator restart",
+    "[2026-04-23 10:23:32.949]   ✓ openc3-buckets                         | S3 gateway",
+    "[2026-04-23 10:23:32.949]     Impact: POC-11 poisoned tools/ file re-served after restart",
+    "[2026-04-23 10:23:32.949]   ✓ openc3-traefik                         | Ingress (no TLS)",
+    "[2026-04-23 10:23:32.949]     Impact: plaintext capture continues uninterrupted after restart"
+  ]
+}

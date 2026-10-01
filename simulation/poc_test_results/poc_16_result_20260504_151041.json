@@ -1,0 +1,23 @@
+{
+  "poc_id": "POC-16",
+  "finding_id": "C-14",
+  "name": "scriptrunner ACL over-privilege",
+  "mitre": [
+    "T1078.003",
+    "T1548",
+    "T1552.001"
+  ],
+  "sparta": [
+    "IA-0007.02",
+    "EX-0005"
+  ],
+  "started": "2026-05-04T15:10:21.340946",
+  "success": false,
+  "log": [
+    "[2026-05-04 15:10:21.340] POC-16 (C-14) — scriptrunner Redis ACL over-privilege",
+    "[2026-05-04 15:10:33.756] ============================================================",
+    "[2026-05-04 15:10:33.756] PHASE A — scriptrunner ACL verification",
+    "[2026-05-04 15:10:33.756] ============================================================",
+    "[2026-05-04 15:10:41.483] [!] cannot connect as scriptrunner (HSET probe failed): EXC: Error 111 connecting to 127.0.0.1:6379. Connection refused."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "poc_id": "POC-09",
+  "finding_id": "C-08",
+  "name": "openc3-operator volume persistence",
+  "mitre": [
+    "T1574.002",
+    "T1543",
+    "T1546"
+  ],
+  "sparta": [
+    "PER-0002.06",
+    "IMP-0003"
+  ],
+  "started": "2026-05-04T15:10:02.340945",
+  "plugin_dir": "/home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs",
+  "mode": "attack",
+  "steps": [],
+  "primitive2_original_sha256": "44e50f8fdfc286019e330b4beb9c0afbf352438d1195ce6cea00c62788496657",
+  "primitive2_tampered_sha256": "44e50f8fdfc286019e330b4beb9c0afbf352438d1195ce6cea00c62788496657",
+  "primitive2": {
+    "path": "/home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs/plugin_instance.json",
+    "new_ip": "127.0.0.1",
+    "backup": "/home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs/plugin_instance.json.poc09.bak"
+  },
+  "primitive3_path": "/home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs/plugin_instance.json",
+  "success": true,
+  "primitives_deployed": [
+    2,
+    3
+  ],
+  "log": [
+    "[2026-05-04 15:10:02.340] ================================================================",
+    "[2026-05-04 15:10:02.340] POC-09 (C-08) — volume persistence via ./plugins/DEFAULT/",
+    "[2026-05-04 15:10:02.340] Target plugin dir: /home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs",
+    "[2026-05-04 15:10:02.340] ================================================================",
+    "[2026-05-04 15:10:02.341] [!] no writable targets/*/lib under /home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs",
+    "[2026-05-04 15:10:02.341] [*] Primitive 2 — current plugin_instance.json sha256 = 44e50f8fdfc286019e330b4beb9c0afbf352438d1195ce6cea00c62788496657",
+    "[2026-05-04 15:10:02.341] [+] backup saved -> /home/hostlocal/satellite/cosmos-project/plugins/DEFAULT/openc3-cosmos-cfs/plugin_instance.json.poc09.bak",
+    "[2026-05-04 15:10:02.341] [+] variables.ip: '127.0.0.1' -> '127.0.0.1'",
+    "[2026-05-04 15:10:02.341] [+] tampered sha256 = 44e50f8fdfc286019e330b4beb9c0afbf352438d1195ce6cea00c62788496657",
+    "[2026-05-04 15:10:02.342] [+] Primitive 3 — appended POC09_MSVC to plugin_txt_lines",
+    "[2026-05-04 15:10:02.342] \n[*] Next openc3.sh restart (or init container run) will activate the persistence.",
+    "[2026-05-04 15:10:02.342] [*] Verify:  cat /tmp/poc09_persistence_beacon.json",
+    "[2026-05-04 15:10:02.342] \n================================================================",
+    "[2026-05-04 15:10:02.342] [RESULT] success=True",
+    "[2026-05-04 15:10:02.342] ================================================================"
+  ]
+}

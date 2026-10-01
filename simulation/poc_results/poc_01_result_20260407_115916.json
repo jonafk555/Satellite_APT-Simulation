@@ -1,0 +1,37 @@
+{
+  "poc_id": "POC-01",
+  "poc_name": "Redis CONFIG SET Arbitrary File Write",
+  "poc_name_zh": "Redis CONFIG SET 任意檔案寫入",
+  "mitre_attack": "T1547",
+  "target": "172.18.0.3:6379",
+  "timestamp": "2026-04-07T11:59:16.431194",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Connect to Redis / 連線到 Redis",
+      "result": "SUCCESS",
+      "redis_version": "7.2.4",
+      "os": "Linux 6.17.8-orbstack-00308-g8f9c941121b1 aarch64",
+      "pid": 1
+    },
+    {
+      "step": 2,
+      "action": "Read CONFIG",
+      "result": "FAIL",
+      "error": "User openc3 has no permissions to run the 'config|get' command"
+    }
+  ],
+  "success": false,
+  "artifacts": [],
+  "log": [
+    "[2026-04-07 11:59:16.431] ============================================================",
+    "[2026-04-07 11:59:16.431] POC-01: Redis CONFIG SET Arbitrary File Write",
+    "[2026-04-07 11:59:16.431] POC-01: Redis CONFIG SET 任意檔案寫入",
+    "[2026-04-07 11:59:16.431] Target: 172.18.0.3:6379",
+    "[2026-04-07 11:59:16.431] ============================================================",
+    "[2026-04-07 11:59:16.431] \n[STEP 1] Connecting to Redis / 連線到 Redis...",
+    "[2026-04-07 11:59:16.433] [SUCCESS] Connected to Redis 7.2.4, PID=1",
+    "[2026-04-07 11:59:16.433] \n[STEP 2] Reading current CONFIG / 讀取當前 CONFIG...",
+    "[2026-04-07 11:59:16.433] [FAIL] Cannot read CONFIG: User openc3 has no permissions to run the 'config|get' command / 無法讀取 CONFIG"
+  ]
+}

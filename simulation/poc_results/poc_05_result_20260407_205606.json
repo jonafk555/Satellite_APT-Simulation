@@ -1,0 +1,28 @@
+{
+  "poc_id": "POC-05",
+  "poc_name": "Credential Harvesting",
+  "mitre_attack": "T1552.001",
+  "timestamp": "2026-04-07T20:55:58.462162",
+  "steps": [
+    {
+      "step": 2,
+      "result": "FAIL",
+      "error": "Error 111 connecting to 172.18.0.2:6379. Connection refused."
+    }
+  ],
+  "credentials_found": [],
+  "success": false,
+  "log": [
+    "[2026-04-07 20:55:58.462] ============================================================",
+    "[2026-04-07 20:55:58.462] POC-05: 憑證收集 / Credential Harvesting",
+    "[2026-04-07 20:55:58.462] ============================================================",
+    "[2026-04-07 20:55:58.462] \n[STEP 1] 搜尋 .env 檔案 / Searching for .env files...",
+    "[2026-04-07 20:55:58.462] [INFO] No .env credentials found via file paths",
+    "[2026-04-07 20:55:58.462] \n[STEP 2] 從 Redis 收集憑證 / Harvesting from Redis...",
+    "[2026-04-07 20:56:06.347] [FAIL] Redis connection: Error 111 connecting to 172.18.0.2:6379. Connection refused.",
+    "[2026-04-07 20:56:06.347] \n============================================================",
+    "[2026-04-07 20:56:06.347] [RESULT] 共發現 0 個憑證",
+    "[2026-04-07 20:56:06.347] [RESULT] 0 credentials found",
+    "[2026-04-07 20:56:06.347] ============================================================"
+  ]
+}
